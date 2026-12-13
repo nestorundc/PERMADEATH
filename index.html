@@ -998,7 +998,7 @@
     }
 
     .cta-note {
-      margin: 0;
+      margin: clamp(12px, 1.9vh, 18px) 0 0;
       color: rgba(199, 180, 152, .38);
       font-family: var(--mono);
       font-size: .48rem;
@@ -1279,6 +1279,71 @@
       color: #ff8a5c;
       font-style: normal;
     }
+
+    .lore-more {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows .55s cubic-bezier(.2, .75, .2, 1),
+        opacity .4s ease;
+    }
+
+    .lore-more > .lore-more-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .lore-more .lore-text { margin-top: 1.05em; }
+
+    .lore-panel.is-lore-open .lore-more {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .lore-toggle {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: clamp(20px, 2.6vh, 28px);
+      padding: 13px 18px;
+      border: 1px solid rgba(212, 175, 55, .22);
+      border-radius: 2px;
+      background: rgba(26, 9, 4, .32);
+      color: rgba(240, 213, 140, .68);
+      font-family: var(--mono);
+      font-size: clamp(.48rem, .56vw, .55rem);
+      font-weight: 500;
+      letter-spacing: .18em;
+      line-height: 1;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition:
+        color .28s ease,
+        border-color .28s ease,
+        background .28s ease;
+    }
+
+    .lore-toggle:hover,
+    .lore-toggle:focus-visible {
+      color: #ffe6a6;
+      border-color: rgba(212, 175, 55, .46);
+      background: rgba(44, 16, 6, .52);
+      outline: none;
+    }
+
+    .lore-toggle svg {
+      flex: 0 0 auto;
+      width: 14px;
+      height: 14px;
+      transition: transform .4s cubic-bezier(.2, .75, .2, 1);
+    }
+
+    .lore-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 
     .lore-mandate {
       margin: 1.35em 0;
@@ -1635,7 +1700,7 @@
 
     .rules-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: clamp(10px, 1.4vw, 16px);
     }
 
@@ -1702,6 +1767,16 @@
       text-transform: uppercase;
     }
 
+    .rule-alias {
+      display: block;
+      margin-top: 5px;
+      color: rgba(255, 138, 92, .58);
+      font-family: var(--mono);
+      font-size: .76em;
+      font-weight: 500;
+      letter-spacing: .16em;
+    }
+
     .rule-card p {
       margin: 9px 0 0;
       color: rgba(196, 179, 156, .52);
@@ -1709,6 +1784,40 @@
       font-size: clamp(.68rem, .78vw, .76rem);
       font-weight: 300;
       line-height: 1.6;
+    }
+
+    .rule-card ul {
+      display: grid;
+      gap: 8px;
+      margin: 11px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rule-card li {
+      position: relative;
+      padding-left: 14px;
+      color: rgba(196, 179, 156, .52);
+      font-family: var(--mono);
+      font-size: clamp(.68rem, .78vw, .76rem);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .rule-card li::before {
+      content: "";
+      position: absolute;
+      top: .66em;
+      left: 1px;
+      width: 5px;
+      height: 5px;
+      border: 1px solid rgba(212, 175, 55, .42);
+      transform: rotate(45deg);
+    }
+
+    .rule-card li strong {
+      color: rgba(240, 213, 140, .78);
+      font-weight: 500;
     }
 
     /* ---------- MIEMBROS ---------- */
@@ -3291,8 +3400,19 @@
               <p class="drop-cap">Antes de la destrucción viene la creación. Griend, el dios primogénito, era un ser desprovisto de todo sentimiento, condenado a vigilar en silencio el mundo que se extendía bajo sus pies. Un día concibió la idea de plasmarse en otro ser y comenzó a crear «sub dioses» para su propio beneficio; sin embargo, ellos también carecían de emociones, y la monotonía de Griend apenas cambió.</p>
 
               <p>Hasta que un día algo se quebró en su interior. Una rabia profunda y una frustración antigua brotaron cuando comprobó que nada había cambiado realmente y que seguía condenado a ser un mero espectador. Dominado por la ira, empezó a golpear a una de sus creaciones. Esta, arrastrada por el mismo impulso violento de su creador, respondió a los golpes hasta que Griend terminó destruyéndola.</p>
+            </div>
 
-              <p>En ese instante, la frustración se evaporó entre la adrenalina. Al contemplar el líquido rojo brotando y cubriendo sus manos y el rostro destrozado de su creación, sintió una euforia que jamás había conocido. Por fin sentía algo más que un vacío absoluto, y ese descubrimiento lo corrompió por completo, despertando en él una crueldad sádica.</p>
+            <button class="lore-toggle" id="loreToggle" type="button" aria-expanded="false" aria-controls="loreMore">
+              <span class="lore-toggle-label">Leer el prólogo completo</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div class="lore-more" id="loreMore" aria-hidden="true">
+              <div class="lore-more-inner">
+                <div class="lore-text">
+                  <p>En ese instante, la frustración se evaporó entre la adrenalina. Al contemplar el líquido rojo brotando y cubriendo sus manos y el rostro destrozado de su creación, sintió una euforia que jamás había conocido. Por fin sentía algo más que un vacío absoluto, y ese descubrimiento lo corrompió por completo, despertando en él una crueldad sádica.</p>
 
               <p>Aquel primer destello de placer no le bastó. Para experimentar un éxtasis aún más inmenso, Griend decidió plasmar su mente en un «nuevo suelo», distinto del mundo bajo sus pies. Pero al anclar su mente allí quedó sujeto a una condición: solo podía sentir las emociones de la gente que también decidió crear, junto con las de los «Nuevos dioses» que forjó para ese lugar. A través de esos seres y de su propio sadismo, buscó multiplicar las sensaciones y el choque emocional.</p>
 
@@ -3348,6 +3468,8 @@
               <p>Cargando una bolsa en la mano, soltó con tono burlesco: «¿Buscan a Lotus? Aquí está», y arrojó frente a ellos la cabeza decapitada de la hermana de Misrra. Después de aquella escena desgarradora, ningún miembro del séquito salió con vida, salvo un único mensajero a quien Aurus dejó escapar con una advertencia para Misrra: en pocos años, su bando aplastaría cualquier resistencia y tomaría el control absoluto de todo.</p>
 
               <p>Ese es el mundo que Griend ha estado alimentando. El fin del mundo se acerca, y los 40 elegidos serán arrojados a su ley: elegir un bando, sobrevivir treinta días y demostrar que su nombre merece ser recordado.</p>
+                </div>
+              </div>
             </div>
 
             <p class="lore-seal">
@@ -3435,7 +3557,7 @@
         <div class="section-head" data-reveal>
           <p class="section-kicker">Capítulo II · Reglas &amp; mecánicas</p>
           <h2 class="section-title" id="rulesTitle">LA LEY DE GRIEND</h2>
-          <p class="section-lead">Griend no premia la suerte. <strong>Castiga cada error.</strong> Estas son las cuatro leyes que ningún participante puede romper.</p>
+          <p class="section-lead">Griend no premia la suerte. <strong>Castiga cada error.</strong> Estas son las seis leyes que ningún participante puede romper.</p>
         </div>
 
         <div class="rules-grid" data-reveal>
@@ -3447,39 +3569,79 @@
               <circle cx="30" cy="20" r="3.1" fill="currentColor"/>
               <path d="M24 25v5m-4 5v3.2m8-3.2v3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
-            <h3>1 Vida · Permaban</h3>
-            <p>Si tu corazón llega a cero, tu participación termina. No hay respawn, no hay revisión, no hay excepciones.</p>
+            <h3>Muerte Permanente</h3>
+            <ul>
+              <li>Si mueres, quedas eliminado.</li>
+              <li>No se devuelven vidas por lag, salvo error grave comprobado del servidor con evidencia en video.</li>
+            </ul>
           </article>
 
           <article class="rule-card">
             <span class="rule-num">02</span>
             <svg class="rule-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <path d="M24 41S8 31.6 8 20a9 9 0 0 1 16-6 9 9 0 0 1 16 6c0 11.6-16 21-16 21Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-              <path d="M12 6 36 42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
-              <path d="M20 17l4 4-3 3 4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+              <path d="M18 8h18a3 3 0 0 1 3 3v26a3 3 0 0 1-3 3H18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 24h23m0 0-7-7m7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M28 8v32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
             </svg>
-            <h3>Sin regeneración</h3>
-            <p>La regeneración natural está desactivada y la dificultad permanece al máximo. Cada corazón cuenta.</p>
+            <h3>Prohibido evitar la muerte <span class="rule-alias">Combat Log</span></h3>
+            <ul>
+              <li>Desconectarse en medio de un combate, caída, lava o situación de peligro para evitar morir será sancionado con eliminación directa.</li>
+            </ul>
           </article>
 
           <article class="rule-card">
             <span class="rule-num">03</span>
             <svg class="rule-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <path d="M8 40 36 12h5v5L13 45H8v-5ZM40 40 12 12H7v5l28 28h5v-5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
-              <path d="m11 37 4-4m22 4-4-4M11 11l4 4m22-4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+              <path d="M24 4 40 10v12c0 9.6-6.4 16.5-16 21-9.6-4.5-16-11.4-16-21V10Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="m16 24 5.5 5.5L33 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <h3>PvP regulado</h3>
-            <p>El combate entre jugadores solo es válido en zonas y ventanas anunciadas por la organización. La traición tiene consecuencias.</p>
+            <h3>Juego Limpio · Cero Hacks</h3>
+            <ul>
+              <li>Prohibido cualquier cliente modificado, X-Ray, autoclick, macros o mods que den ventaja injusta.</li>
+              <li>Solo se permiten mods de optimización (Sodium, OptiFine, etc.) y estética básica.</li>
+              <li>Tampoco el fullbright.</li>
+            </ul>
           </article>
 
           <article class="rule-card">
             <span class="rule-num">04</span>
             <svg class="rule-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <path d="M24 4 40 10v12c0 9.6-6.4 16.5-16 21-9.6-4.5-16-11.4-16-21V10Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-              <path d="M17 18l14 14M31 18 17 32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="15" y="17" width="18" height="22" rx="9" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M24 17v22M15 24H7m8 8H7m34-8h-8m8 8h-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="m17 11 5 6m9-6-5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
-            <h3>Cero hacks · Cero X-Ray</h3>
-            <p>Cualquier mod, cliente o textura que revele información oculta significa expulsión inmediata y veto permanente.</p>
+            <h3>Cero Exploits y Dupeo</h3>
+            <ul>
+              <li>Prohibido aprovechar bugs del juego o del servidor para duplicar ítems, atravesar bloques o farmear experiencia de forma ilegal.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <span class="rule-num">05</span>
+            <svg class="rule-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M8 22 24 8l16 14v18H8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M19 40V28h10v12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="m5 5 38 38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+            </svg>
+            <h3>Grifeo</h3>
+            <ul>
+              <li><strong>Server PvE hasta nuevo aviso.</strong></li>
+              <li>Prohibido destruir bases, robar cofres o hacer trampas mortales (trapping) a otros jugadores.</li>
+            </ul>
+          </article>
+
+          <article class="rule-card">
+            <span class="rule-num">06</span>
+            <svg class="rule-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="17" cy="14" r="5" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="33" cy="17" r="4" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M7 40c0-8 4.5-13 10-13s10 5 10 13M27 40c0-6 2.5-10 6-10 3.4 0 5.8 2.2 6.8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <h3>Convivencia</h3>
+            <ul>
+              <li>Respeto entre jugadores. Cero toxicidad extrema, spam o discriminación.</li>
+              <li><strong>Las decisiones del Staff son definitivas.</strong></li>
+            </ul>
           </article>
         </div>
       </div>
@@ -4366,6 +4528,24 @@
           card.setAttribute("aria-expanded", isOpen ? "true" : "false");
         });
       });
+
+      /* ---------- Prólogo expandible ---------- */
+      const lorePanel = $(".lore-panel");
+      const loreToggle = $("#loreToggle");
+      const loreMore = $("#loreMore");
+
+      if (lorePanel && loreToggle && loreMore) {
+        const loreLabel = $(".lore-toggle-label", loreToggle);
+
+        loreToggle.addEventListener("click", () => {
+          const isOpen = lorePanel.classList.toggle("is-lore-open");
+          loreToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          loreMore.setAttribute("aria-hidden", isOpen ? "false" : "true");
+          if (loreLabel) {
+            loreLabel.textContent = isOpen ? "Comprimir el prólogo" : "Leer el prólogo completo";
+          }
+        });
+      }
 
       /* ---------- Motor de sonido (Web Audio) ---------- */
       const SoundEngine = {

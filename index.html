@@ -6,27 +6,27 @@
   <meta name="color-scheme" content="dark">
 
   <title>PERMADEATH | Portal Oficial — Minecraft Hardcore 2027</title>
-  <meta name="description" content="PERMADEATH: una sola vida, sin segundas oportunidades. 40 participantes, 30 días de infierno y un único amanecer. Cuenta regresiva al 15 de enero de 2027, 12:00 PM (Perú).">
+  <meta name="description" content="El fin del mundo se acerca. PERMADEATH: una sola vida, sin segundas oportunidades. 40 participantes, 30 días de infierno y un único amanecer. Cuenta regresiva al 15 de enero de 2027, 12:00 PM (Perú).">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PERMADEATH">
   <meta property="og:title" content="PERMADEATH — 1 VIDA. SIN SEGUNDAS OPORTUNIDADES.">
-  <meta property="og:description" content="La Luna de Sangre ha despertado. 40 almas, 30 días de infierno y un solo destino. El 15 de enero de 2027 comienza PERMADEATH.">
+  <meta property="og:description" content="El fin del mundo se acerca. Griend ha escrito su ley: elegir un bando o ser considerado hereje. 40 almas, 30 días y una sola vida. El 15 de enero de 2027 comienza PERMADEATH.">
   <meta property="og:image" content="banner.jpg">
   <meta property="og:image:alt" content="Banner oficial de PERMADEATH">
   <meta property="og:image:width" content="1344">
   <meta property="og:image:height" content="756">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="PERMADEATH — 1 VIDA. SIN SEGUNDAS OPORTUNIDADES.">
-  <meta name="twitter:description" content="40 almas. 30 días. Una sola vida. 15.01.2027 · 12:00 PM (Perú).">
+  <meta name="twitter:description" content="El fin del mundo se acerca. 40 almas. 30 días. Una sola vida. 15.01.2027 · 12:00 PM (Perú).">
   <meta name="twitter:image" content="banner.jpg">
   <meta name="theme-color" content="#8B0000">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Chakra+Petch:wght@300;400;500;600;700&amp;family=Cinzel:wght@500;600;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
-  <link rel="preconnect" href="https://mc-heads.net" crossorigin>
+  <link rel="preconnect" href="https://skinrender.dev" crossorigin>
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080302'/%3E%3Cpath d='M32 8 56 32 32 56 8 32Z' fill='none' stroke='%23D4AF37' stroke-width='2'/%3E%3Cpath d='M32 18v28M22 28h20M24 42l16-20' fill='none' stroke='%23FF4500' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 
@@ -35,7 +35,7 @@
       "@context": "https://schema.org",
       "@type": "Event",
       "name": "PERMADEATH",
-      "description": "Evento de Minecraft Hardcore: 40 participantes, una sola vida y 30 días de dificultad extrema. Sin segundas oportunidades.",
+      "description": "Evento de Minecraft Hardcore: 40 participantes, una sola vida y 30 días de dificultad extrema. Una temporada inspirada en la guerra entre Dean y Mrib. Sin segundas oportunidades.",
       "startDate": "2027-01-15T12:00:00-05:00",
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
@@ -452,6 +452,29 @@
 
     .sound-copy { white-space: nowrap; }
 
+    .ambient-toggle {
+      color: rgba(196, 138, 116, .48);
+      border-color: rgba(139, 0, 0, .24);
+    }
+
+    .ambient-toggle:hover {
+      color: #ff9d7a;
+      border-color: rgba(255, 69, 0, .42);
+    }
+
+    .ambient-toggle.is-on {
+      color: #ffb08c;
+      border-color: rgba(255, 69, 0, .52);
+      background: rgba(44, 9, 4, .62);
+      box-shadow: inset 0 0 18px rgba(139, 0, 0, .18);
+    }
+
+    .moon-icon {
+      flex: 0 0 auto;
+      width: 12px;
+      height: 12px;
+    }
+
     /* ---------- Hero ---------- */
 
     .hero {
@@ -591,6 +614,65 @@
       margin-top: clamp(16px, 2.6vh, 26px);
       scroll-margin-top: calc(var(--header-h) + 20px);
       animation: revealUp 1s .46s cubic-bezier(.2, .75, .2, 1) both;
+    }
+
+    /* ---------- Alianzas en portada ---------- */
+
+    .hero-sponsors {
+      width: 100%;
+      margin-top: clamp(13px, 1.9vh, 21px);
+      padding-top: clamp(10px, 1.5vh, 15px);
+      border-top: 1px solid rgba(212, 175, 55, .08);
+      animation: revealUp 1s .58s cubic-bezier(.2, .75, .2, 1) both;
+    }
+
+    .hero-sponsors-label {
+      margin: 0 0 9px;
+      color: rgba(212, 175, 55, .36);
+      font-family: var(--mono);
+      font-size: clamp(.36rem, .44vw, .43rem);
+      font-weight: 500;
+      letter-spacing: .3em;
+      line-height: 1;
+      text-indent: .3em;
+      text-transform: uppercase;
+    }
+
+    .hero-sponsors-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px clamp(16px, 2.4vw, 32px);
+    }
+
+    .hero-sponsor {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 20px;
+      color: rgba(235, 220, 190, .38);
+      text-decoration: none;
+      transition: color .3s ease, transform .3s ease, filter .3s ease;
+    }
+
+    .hero-sponsor .sponsor-logo {
+      width: auto;
+      height: 100%;
+      max-height: none;
+    }
+
+    .hero-sponsor:hover,
+    .hero-sponsor:focus-visible {
+      color: var(--brand, var(--gold-soft));
+      filter: drop-shadow(0 0 8px rgba(var(--brand-rgb, 212, 175, 55), .38));
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .hero-sponsor:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .clock-shell {
@@ -1196,6 +1278,47 @@
     .lore-text .blood {
       color: #ff8a5c;
       font-style: normal;
+    }
+
+    .lore-mandate {
+      margin: 1.35em 0;
+      padding: 1em 1.2em;
+      border: 1px solid rgba(212, 175, 55, .22);
+      background:
+        linear-gradient(180deg, rgba(33, 11, 6, .56), rgba(9, 3, 2, .34));
+      box-shadow: inset 0 0 34px rgba(139, 0, 0, .12);
+      color: rgba(248, 228, 168, .92);
+      font-family: var(--serif);
+      font-size: .94em;
+      font-style: italic;
+      line-height: 1.68;
+      text-align: center;
+      text-wrap: pretty;
+    }
+
+    .lore-dialogue {
+      margin: 1.35em 0;
+      padding: .1em 0 .1em 1.15em;
+      border-left: 1px solid rgba(212, 175, 55, .34);
+      color: rgba(234, 218, 194, .92);
+      font-style: italic;
+    }
+
+    .lore-dialogue p { margin: 0; }
+
+    .lore-dialogue p + p { margin-top: .72em; }
+
+    .lore-dialogue .speaker {
+      display: block;
+      margin-bottom: .16em;
+      color: rgba(240, 213, 140, .72);
+      font-family: var(--serif);
+      font-size: .68em;
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: .2em;
+      line-height: 1.3;
+      text-transform: uppercase;
     }
 
     .lore-seal {
@@ -1895,6 +2018,41 @@
       filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .55)) drop-shadow(0 0 14px rgba(255, 69, 0, .1));
     }
 
+    .member-card--unrevealed {
+      background:
+        radial-gradient(ellipse at 50% 34%, rgba(139, 0, 0, .24), transparent 56%),
+        linear-gradient(175deg, rgba(16, 6, 5, .88), rgba(3, 1, 1, .96));
+    }
+
+    .member-card--unrevealed .member-skin img {
+      opacity: .94;
+      filter:
+        drop-shadow(0 0 2px rgba(212, 175, 55, .34))
+        drop-shadow(0 14px 22px rgba(0, 0, 0, .7));
+    }
+
+    .member-card--unrevealed:hover .member-skin img {
+      filter:
+        drop-shadow(0 0 3px rgba(212, 175, 55, .44))
+        drop-shadow(0 0 18px rgba(139, 0, 0, .28))
+        drop-shadow(0 16px 24px rgba(0, 0, 0, .72));
+    }
+
+    .member-card--unrevealed .member-name {
+      color: rgba(222, 194, 128, .72);
+      letter-spacing: .26em;
+    }
+
+    .member-card--unrevealed .member-quote {
+      color: rgba(197, 178, 152, .38);
+    }
+
+    .member-card--unrevealed .state-chip--unrevealed {
+      border-color: rgba(212, 175, 55, .22);
+      background: rgba(24, 8, 4, .42);
+      color: rgba(240, 213, 140, .58);
+    }
+
     .skin-missing img { display: none; }
 
     .skin-missing::before {
@@ -2075,6 +2233,19 @@
       filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .55));
     }
 
+    .modal-skin-side.is-classified {
+      background:
+        radial-gradient(ellipse at 50% 58%, rgba(139, 0, 0, .34), transparent 58%),
+        linear-gradient(180deg, rgba(24, 8, 5, .62), rgba(3, 1, 1, .9));
+    }
+
+    .modal-skin-side.is-classified img {
+      opacity: .95;
+      filter:
+        drop-shadow(0 0 3px rgba(212, 175, 55, .4))
+        drop-shadow(0 18px 30px rgba(0, 0, 0, .75));
+    }
+
     .modal-skin-side.skin-missing::before {
       content: "";
       position: absolute;
@@ -2170,6 +2341,46 @@
       font-weight: 500;
       letter-spacing: .03em;
       line-height: 1.35;
+    }
+
+    .modal-namemc {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: clamp(18px, 2.6vh, 26px);
+      padding: 9px 13px;
+      border: 1px solid rgba(212, 175, 55, .22);
+      border-radius: 2px;
+      background: rgba(26, 9, 4, .38);
+      color: rgba(240, 213, 140, .72);
+      font-family: var(--mono);
+      font-size: .52rem;
+      font-weight: 500;
+      letter-spacing: .15em;
+      line-height: 1;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .28s ease, border-color .28s ease, background .28s ease, transform .28s ease;
+    }
+
+    .modal-namemc svg {
+      flex: 0 0 auto;
+      width: 12px;
+      height: 12px;
+    }
+
+    .modal-namemc .modal-namemc-arrow {
+      color: rgba(212, 175, 55, .6);
+      font-size: .8em;
+    }
+
+    .modal-namemc:hover,
+    .modal-namemc:focus-visible {
+      color: #ffe6a6;
+      border-color: rgba(212, 175, 55, .46);
+      background: rgba(44, 16, 6, .58);
+      transform: translateY(-1px);
+      outline: none;
     }
 
     .modal-close {
@@ -2642,6 +2853,10 @@
       .edition { gap: 7px; font-size: clamp(.44rem, 1.6vw, .53rem); letter-spacing: .32em; text-indent: .32em; }
       .subtitle { max-width: 340px; font-size: .9rem; }
       .countdown { margin-top: 14px; }
+      .hero-sponsors { margin-top: 11px; padding-top: 9px; }
+      .hero-sponsors-label { margin-bottom: 7px; font-size: .34rem; letter-spacing: .24em; text-indent: .24em; }
+      .hero-sponsors-row { gap: 8px 14px; }
+      .hero-sponsor { height: 17px; }
       .clock-shell { padding: 9px 0 10px; }
       .time-label { font-size: clamp(.3rem, 1.25vw, .4rem); letter-spacing: .12em; text-indent: .12em; }
       .time-separator { margin-top: calc(var(--timer-size) * .055); font-size: calc(var(--timer-size) * .4); }
@@ -2768,6 +2983,9 @@
       .member-foot { margin-top: 7px; }
       .confirm-tag { font-size: .3rem; letter-spacing: .08em; }
       .view-hint { display: none; }
+      .hero-sponsors { margin-top: 9px; }
+      .hero-sponsors-row { gap: 7px 11px; }
+      .hero-sponsor { height: 15px; }
     }
 
     @media (max-width: 700px) and (max-height: 700px) {
@@ -2776,6 +2994,8 @@
       .scroll-cue { display: none; }
       .hero-actions { margin-top: 12px; }
       .cta-note { display: none; }
+      .hero-sponsors { margin-top: 9px; padding-top: 8px; }
+      .hero-sponsors-label { display: none; }
     }
 
     @media (orientation: landscape) and (max-height: 540px) {
@@ -2799,6 +3019,7 @@
       .clock-shell { padding-block: 6px; }
       .countdown-meta { display: none; }
       .hero-actions { margin-top: 8px; }
+      .hero-sponsors { display: none; }
       .scroll-cue { display: none; }
       .data-band { display: none; }
     }
@@ -2887,6 +3108,19 @@
           <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="sound-copy" id="soundState">AUDIO OFF</span>
         </button>
+
+        <button
+          class="sound-toggle ambient-toggle"
+          id="ambientToggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Activar ambiente tétrico">
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.4 14.7A8.6 8.6 0 0 1 9.3 3.6a8.7 8.7 0 1 0 11.1 11.1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M16.8 5.2v3.4M15.1 6.9h3.4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>
+          </svg>
+          <span class="sound-copy" id="ambientState">TÉTRICO OFF</span>
+        </button>
       </div>
     </div>
   </header>
@@ -2912,7 +3146,7 @@
           <span aria-hidden="true">—</span>
         </p>
 
-        <p class="subtitle">La cuenta regresiva hacia el inicio oficial ha comenzado. La Luna de Sangre ya conoce tu nombre.</p>
+        <p class="subtitle">La cuenta regresiva hacia el inicio oficial ha comenzado. Griend ya conoce tu nombre.</p>
 
         <section class="countdown" id="contador" aria-label="Cuenta regresiva al 15 de enero de 2027 a las 12:00 PM hora de Perú">
           <div class="clock-shell" id="clockShell">
@@ -2961,6 +3195,11 @@
           </div>
         </section>
 
+        <div class="hero-sponsors" id="heroSponsors" aria-label="Marcas aliadas de PERMADEATH">
+          <p class="hero-sponsors-label">ALIANZAS OFICIALES</p>
+          <div class="hero-sponsors-row" id="heroSponsorsRow"></div>
+        </div>
+
         <div class="hero-actions">
           <a
             class="discord-btn"
@@ -2984,13 +3223,13 @@
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 3v16m0 0-6-6m6 6 6-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            Conocer el purgatorio
+            Conocer el origen
           </a>
         </div>
 
         <p class="cta-note">15.01.2027 <span>•</span> 12:00 PM <span>•</span> HORA DE PERÚ</p>
 
-        <a class="scroll-cue" href="#lore">Desciende al abismo</a>
+        <a class="scroll-cue" href="#lore">Desciende al origen</a>
       </div>
     </section>
 
@@ -3020,9 +3259,9 @@
         <span class="section-ghost" aria-hidden="true">I</span>
 
         <div class="section-head" data-reveal>
-          <p class="section-kicker">Capítulo I · Lore &amp; historia</p>
-          <h2 class="section-title" id="loreTitle">EL PURGATORIO</h2>
-          <p class="section-lead">Cuando la luz del sol dejó de ser una promesa, el mundo se convirtió en un altar. <strong>Nadie entra dos veces.</strong></p>
+          <p class="section-kicker">Prólogo oficial · El fin del mundo se acerca</p>
+          <h2 class="section-title" id="loreTitle">EL FIN DEL MUNDO SE ACERCA</h2>
+          <p class="section-lead">Antes de la destrucción viene la creación. <strong>Griend ha escrito su ley.</strong></p>
         </div>
 
         <div class="lore-grid">
@@ -3049,11 +3288,66 @@
             </svg>
 
             <div class="lore-text">
-              <p class="drop-cap">Hubo un tiempo en que el sol gobernaba los bloques y la muerte era apenas un rumor entre aldeanos. Entonces la luna enfermó. Primero fue un halo pálido; después, una herida abierta en el cielo que teñía de carmesí cada amanecer. Los antiguos la llamaron la <span class="blood">Luna de Sangre</span>, y bajo su luz las criaturas dejaron de temer al fuego.</p>
+              <p class="drop-cap">Antes de la destrucción viene la creación. Griend, el dios primogénito, era un ser desprovisto de todo sentimiento, condenado a vigilar en silencio el mundo que se extendía bajo sus pies. Un día concibió la idea de plasmarse en otro ser y comenzó a crear «sub dioses» para su propio beneficio; sin embargo, ellos también carecían de emociones, y la monotonía de Griend apenas cambió.</p>
 
-              <p>Cuando el último templo cayó, algo despertó en las profundidades del Abismo: entidades ancestrales que duermen entre la piedra y la ceniza, hambrientas de nombres. No buscan destruir el mundo. Buscan <em>cobrarlo</em>. Cada jugador que cruza la Puerta entra con una sola alma atada a su cuerpo: no hay respawn, no hay segunda página, no hay misericordia.</p>
+              <p>Hasta que un día algo se quebró en su interior. Una rabia profunda y una frustración antigua brotaron cuando comprobó que nada había cambiado realmente y que seguía condenado a ser un mero espectador. Dominado por la ira, empezó a golpear a una de sus creaciones. Esta, arrastrada por el mismo impulso violento de su creador, respondió a los golpes hasta que Griend terminó destruyéndola.</p>
 
-              <p>Si caes, tu historia no termina en silencio: tu nombre queda grabado para siempre en el <span class="blood">Muro de los Caídos</span>, donde la piedra recuerda lo que el tiempo intenta borrar. Los que sobrevivan treinta días verán el amanecer del último día… y descubrirán qué fue lo que realmente despertó bajo la luna.</p>
+              <p>En ese instante, la frustración se evaporó entre la adrenalina. Al contemplar el líquido rojo brotando y cubriendo sus manos y el rostro destrozado de su creación, sintió una euforia que jamás había conocido. Por fin sentía algo más que un vacío absoluto, y ese descubrimiento lo corrompió por completo, despertando en él una crueldad sádica.</p>
+
+              <p>Aquel primer destello de placer no le bastó. Para experimentar un éxtasis aún más inmenso, Griend decidió plasmar su mente en un «nuevo suelo», distinto del mundo bajo sus pies. Pero al anclar su mente allí quedó sujeto a una condición: solo podía sentir las emociones de la gente que también decidió crear, junto con las de los «Nuevos dioses» que forjó para ese lugar. A través de esos seres y de su propio sadismo, buscó multiplicar las sensaciones y el choque emocional.</p>
+
+              <p>Convencido de que la fractura, el dolor y la rivalidad eran el motor de su placer, Griend impuso su perversión sobre todo el mundo. Inmortalizó su mandato en una grabación de piedra y lo divulgó entre las criaturas y pueblos bajo su dominio:</p>
+
+              <blockquote class="lore-mandate">«Ninguno es igual; algunos pueden tener más capacidades físicas y otros intelectuales, así que deben elegir uno de esos. Al que no ose elegir ningún bando se le considerará hereje».</blockquote>
+
+              <p>Desde entonces, esa ley se esparció por todo el mundo como un mandato divino y cruel, condenando a quienes se negaban a elegir a perder toda potestad ante los demás y a enfrentar con frecuencia la muerte, todo para que el dios pudiera seguir alimentándose del conflicto y el sufrimiento ajeno.</p>
+
+              <p>Con el tiempo, el mandato de Griend moldeó dos bandos profundamente distintos: <span class="blood">Dean</span> y <span class="blood">Mrib</span>. Dean exaltaba la supremacía física, la dureza corporal y el derecho de los más fuertes a imponerse. Para su gente, el mundo exigía vigor, combate y dominio; quien no tenía la fuerza para sostener su postura quedaba relegado. Al frente estaba Lotus, una líder que, pese a gobernar una facción marcada por la fuerza y el orgullo, comprendía los estragos de la guerra y buscaba vías de paz con el bando rival.</p>
+
+              <p>Mrib, en cambio, se inclinaba hacia el intelecto, la estrategia, el saber y la preservación mediante pactos. Sus integrantes confiaban en el ingenio, la planificación y los acuerdos para sostener el equilibrio entre los pueblos sin caer en la destrucción total. Su líder era Misrra, hermana de Lotus, quien apostaba por la diplomacia y los tratados para frenar un conflicto que amenazaba con devorarlo todo.</p>
+
+              <p>Aunque pertenecían a bandos opuestos, Lotus y Misrra compartían el lazo de sangre y el deseo de evitar que el mundo volviera a arder. Durante siglos intentaron firmar distintos tratados de paz, pero cada vez que se filtraba la noticia estallaban disturbios en ciudades y pueblos. Dentro de Dean, lo que empezó como una pequeña aldea de ideas egocéntricas y extremistas fue ganando fuerza hasta que Aurus —un antiguo soldado problemático de Lotus que no compartía sus ideas— decidió organizar una facción rebelde dentro del propio bando.</p>
+
+              <p>Aurus estaba profundamente enamorado de Lotus e intentaba una y otra vez hacerla cambiar de idea sobre la guerra, torturándose constantemente ante cada negativa. Ella jamás cedía. Pese a seguir enamorado, Aurus terminó convenciéndose de que debía hacer lo mejor para su gente: no solo sabía que en Mrib se burlaban diciendo que solo tenían músculos y que no podrían hacer su trabajo, sino que también se había enterado de que los rebajaban por considerarlos menos inteligentes y se mofaban de ellos por eso.</p>
+
+              <p>Lotus se negó a ceder ante sus exigencias y resistió durante siglos pese a las bajas, pero la rebelión terminó desbordándola. Finalmente, los insurrectos invadieron Troth, su asentamiento principal, y arrasaron la ciudad. Cuando los rebeldes irrumpieron en la sala donde se encontraba Lotus, ella miró al líder de la insurrección con serenidad y le dijo:</p>
+
+              <div class="lore-dialogue">
+                <p><span class="speaker">Lotus</span>«Hace tiempo que no te veo, Aurus… suponía que ya estabas en camino».</p>
+                <p><span class="speaker">Aurus</span>«Sabes por qué estoy aquí, y te daré una última oportunidad: cambia tu decisión o aténte a las consecuencias».</p>
+              </div>
+
+              <p>Lotus se acercó lentamente a él y, en un tono seductor, le susurró:</p>
+
+              <div class="lore-dialogue">
+                <p><span class="speaker">Lotus</span>«Yo te puedo hacer cambiar de opinión».</p>
+              </div>
+
+              <p>Pero Aurus, con el ego por los suelos y consumido por la humillación de saber que en Mrib los rebajaban por ser menos inteligentes y se burlaban de su pueblo, reprimió todo lo que sentía y tomó su decisión:</p>
+
+              <div class="lore-dialogue">
+                <p><span class="speaker">Aurus</span>«Esta vez estoy decidido, y haré todo lo posible para que dejen de burlarse de nuestro pueblo».</p>
+              </div>
+
+              <p>Acto seguido, le clavó la espada en el abdomen. Con un hilo de voz, Lotus lo miró y murmuró:</p>
+
+              <div class="lore-dialogue">
+                <p><span class="speaker">Lotus</span>«Ojalá hayas tomado la mejor decisión».</p>
+              </div>
+
+              <p>Aurus, sin apartar la mirada, le respondió con frialdad:</p>
+
+              <div class="lore-dialogue">
+                <p><span class="speaker">Aurus</span>«Sé que la es».</p>
+              </div>
+
+              <p>…antes de acabar con ella. En ese instante, Mrib perdió toda comunicación con Troth justo cuando el tratado definitivo estaba listo para firmarse.</p>
+
+              <p>Sin saber lo ocurrido, Misrra envió un séquito de nobles en busca de respuestas. Al llegar, encontraron la capital reducida a ruinas y coronada por estandartes desconocidos. Exigieron una reunión urgente con Lotus en la sala principal, pero allí no había rastro de ella. La sospecha de una tragedia creció hasta que se escucharon pasos acercándose desde el exterior. Era Aurus, quien ahora comandaba aquella facción rebelde.</p>
+
+              <p>Cargando una bolsa en la mano, soltó con tono burlesco: «¿Buscan a Lotus? Aquí está», y arrojó frente a ellos la cabeza decapitada de la hermana de Misrra. Después de aquella escena desgarradora, ningún miembro del séquito salió con vida, salvo un único mensajero a quien Aurus dejó escapar con una advertencia para Misrra: en pocos años, su bando aplastaría cualquier resistencia y tomaría el control absoluto de todo.</p>
+
+              <p>Ese es el mundo que Griend ha estado alimentando. El fin del mundo se acerca, y los 40 elegidos serán arrojados a su ley: elegir un bando, sobrevivir treinta días y demostrar que su nombre merece ser recordado.</p>
             </div>
 
             <p class="lore-seal">
@@ -3061,7 +3355,7 @@
                 <path d="M12 2 22 12 12 22 2 12Z" stroke="currentColor" stroke-width="1"/>
                 <path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
               </svg>
-              Una vida · Una alma · Un nombre
+              Una ley · Dos bandos · Una sola vida
             </p>
           </article>
 
@@ -3083,14 +3377,14 @@
 
         <div class="phase-head">
           <h3>Las fases del juicio</h3>
-          <p>30 días · dificultad progresiva</p>
+          <p>30 días · la ley de Griend</p>
         </div>
 
         <div class="phase-grid" data-reveal>
           <button class="phase-card" type="button" aria-expanded="false">
             <span class="phase-plus" aria-hidden="true">+</span>
             <span class="phase-day">DÍA 01</span>
-            <span class="phase-name">Inicio del Juicio</span>
+            <span class="phase-name">La Herida de Griend</span>
             <span class="phase-desc">La Puerta se abre. Los mobs perciben el olor del miedo y el mundo amanece en hardcore.</span>
             <span class="phase-detail"><span>Sin respawn, sin guía. Solo tu primer refugio y la certeza de que todo puede terminar esta noche.</span></span>
             <span class="phase-meter" aria-label="Dificultad 1 de 5">
@@ -3101,8 +3395,8 @@
           <button class="phase-card" type="button" aria-expanded="false">
             <span class="phase-plus" aria-hidden="true">+</span>
             <span class="phase-day">DÍA 10</span>
-            <span class="phase-name">Mutación de Mobs</span>
-            <span class="phase-desc">La luna deforma a las criaturas: más velocidad, más resistencia, más hambre.</span>
+            <span class="phase-name">La Ley de Dean</span>
+            <span class="phase-desc">Las criaturas mutan: más velocidad, más resistencia, más hambre. La ley del más fuerte empieza a escribirse con sangre.</span>
             <span class="phase-detail"><span>Aparecen variantes nocturnas y los sonidos del bosque dejan de ser normales.</span></span>
             <span class="phase-meter" aria-label="Dificultad 2 de 5">
               <i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i>
@@ -3112,8 +3406,8 @@
           <button class="phase-card" type="button" aria-expanded="false">
             <span class="phase-plus" aria-hidden="true">+</span>
             <span class="phase-day">DÍA 20</span>
-            <span class="phase-name">Tormentas Letales</span>
-            <span class="phase-desc">El cielo se rompe. Rayos, granizo de ceniza y tormentas que incineran lo que tocan.</span>
+            <span class="phase-name">La Grieta de Mrib</span>
+            <span class="phase-desc">El cielo se rompe. Rayos, granizo de ceniza y tormentas que incineran lo que tocan. La estrategia ya no basta.</span>
             <span class="phase-detail"><span>Sobrevivir ya no depende de tu espada, sino de la solidez de tu refugio.</span></span>
             <span class="phase-meter" aria-label="Dificultad 4 de 5">
               <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i>
@@ -3123,8 +3417,8 @@
           <button class="phase-card" type="button" aria-expanded="false">
             <span class="phase-plus" aria-hidden="true">+</span>
             <span class="phase-day">DÍA 30</span>
-            <span class="phase-name">El Abismo Final</span>
-            <span class="phase-desc">El sello se rompe y lo ancestral despierta. La última noche decide qué nombres permanecen.</span>
+            <span class="phase-name">El Trono de Griend</span>
+            <span class="phase-desc">El sello se rompe y el último amanecer decide qué nombres permanecen. Griend observa desde el trono.</span>
             <span class="phase-detail"><span>Solo los que lleguen al amanecer serán recordados como leyenda.</span></span>
             <span class="phase-meter" aria-label="Dificultad 5 de 5">
               <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i>
@@ -3140,8 +3434,8 @@
 
         <div class="section-head" data-reveal>
           <p class="section-kicker">Capítulo II · Reglas &amp; mecánicas</p>
-          <h2 class="section-title" id="rulesTitle">LEYES DEL ABISMO</h2>
-          <p class="section-lead">El purgatorio no premia la suerte. <strong>Castiga cada error.</strong> Estas son las cuatro leyes que ningún participante puede romper.</p>
+          <h2 class="section-title" id="rulesTitle">LA LEY DE GRIEND</h2>
+          <p class="section-lead">Griend no premia la suerte. <strong>Castiga cada error.</strong> Estas son las cuatro leyes que ningún participante puede romper.</p>
         </div>
 
         <div class="rules-grid" data-reveal>
@@ -3221,14 +3515,14 @@
 
           <div class="member-filters" role="group" aria-label="Filtrar participantes">
             <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Todos (<span data-count="all">40</span>)</button>
-            <button class="filter-btn" type="button" data-filter="confirmado" aria-pressed="false">Confirmados (<span data-count="confirmado">5</span>)</button>
-            <button class="filter-btn" type="button" data-filter="por-revelar" aria-pressed="false">Por Revelar (<span data-count="por-revelar">35</span>)</button>
+            <button class="filter-btn" type="button" data-filter="confirmado" aria-pressed="false">Confirmados (<span data-count="confirmado">6</span>)</button>
+            <button class="filter-btn" type="button" data-filter="por-revelar" aria-pressed="false">Por Revelar (<span data-count="por-revelar">34</span>)</button>
           </div>
         </div>
 
         <div class="members-status-line">
           <span id="membersResult" aria-live="polite">Mostrando 40 de 40</span>
-          <span>5 confirmados · 35 por revelar</span>
+          <span id="membersSummary">6 confirmados · 34 por revelar</span>
         </div>
 
         <div class="member-grid" id="memberGrid"></div>
@@ -3324,7 +3618,7 @@
             <div class="sponsor-content">
               <h3>Inca Kola</h3>
               <p class="sponsor-aporte"><span>Aporte oficial</span>El sabor oficial del Perú acompañando cada transmisión del evento.</p>
-              <a class="sponsor-link" href="https://www.incakola.com.pe" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span></a>
+              <a class="sponsor-link" href="https://www.coca-cola.com/pe/es/brands/inca-kola" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span></a>
             </div>
           </article>
 
@@ -3394,7 +3688,7 @@
             </div>
             <div class="sponsor-content">
               <h3>Red Bull</h3>
-              <p class="sponsor-aporte"><span>Aporte oficial</span>Impulso oficial para los desafíos extremos y eventos de Luna de Sangre.</p>
+              <p class="sponsor-aporte"><span>Aporte oficial</span>Impulso oficial para los desafíos extremos y las noches de resistencia de Griend.</p>
               <a class="sponsor-link" href="https://www.redbull.com" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span></a>
             </div>
           </article>
@@ -3509,17 +3803,33 @@
         <dl class="modal-stats">
           <div>
             <dt>Vidas</dt>
-            <dd>1/1</dd>
+            <dd id="modalLives">1/1</dd>
           </div>
           <div>
             <dt>Días sobrevividos</dt>
-            <dd>0</dd>
+            <dd id="modalDays">0</dd>
           </div>
           <div>
             <dt>Estado</dt>
-            <dd>Listo para el inicio</dd>
+            <dd id="modalStatus">Listo para el inicio</dd>
           </div>
         </dl>
+
+        <a
+          class="modal-namemc"
+          id="modalNameMc"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Ver perfil del participante en NameMC"
+          hidden>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M14 4h6v6M20 4l-8.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18.5 14.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1h4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>Ver perfil en NameMC</span>
+          <span class="modal-namemc-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>
   </dialog>
@@ -3538,7 +3848,10 @@
     const EVENT_CONFIG = Object.freeze({
       targetDate: "2027-01-15T12:00:00-05:00",
       discordInvite: "#DISCORD_INVITE",
-      eventName: "PERMADEATH"
+      eventName: "PERMADEATH",
+      unrevealedSkin: "lxcas1510",
+      skinRenderer: "https://skinrender.dev/render/",
+      nameMcProfile: "https://namemc.com/profile/"
     });
 
     (() => {
@@ -3573,9 +3886,13 @@
         eventLive: $("#eventLive"),
         soundToggle: $("#soundToggle"),
         soundState: $("#soundState"),
+        ambientToggle: $("#ambientToggle"),
+        ambientState: $("#ambientState"),
         toast: $("#toast"),
+        heroSponsorsRow: $("#heroSponsorsRow"),
         memberGrid: $("#memberGrid"),
         membersResult: $("#membersResult"),
+        membersSummary: $("#membersSummary"),
         membersEmpty: $("#membersEmpty"),
         memberSearch: $("#memberSearch"),
         memberModal: $("#memberModal"),
@@ -3585,7 +3902,11 @@
         modalNumber: $("#modalNumber"),
         modalName: $("#modalName"),
         modalChips: $("#modalChips"),
-        modalQuote: $("#modalQuote")
+        modalQuote: $("#modalQuote"),
+        modalLives: $("#modalLives"),
+        modalDays: $("#modalDays"),
+        modalStatus: $("#modalStatus"),
+        modalNameMc: $("#modalNameMc")
       };
 
       const values = {
@@ -3705,16 +4026,16 @@
          estado: "confirmado" | "por-revelar"
          ============================================================ */
       const PARTICIPANTES = [
-        { numero: 1, nick: "_PetitAless", estado: "confirmado", frase: "La luna puede ser roja; mis manos ya lo eran antes." },
+        { numero: 1, nick: "_PetitAless", estado: "confirmado", frase: "La muerte es solo otra puerta. Yo no pienso cruzarla." },
         { numero: 2, nick: "nessstorr", estado: "confirmado", frase: "No vine a sobrevivir. Vine a que me recuerden." },
         { numero: 3, nick: "ZzzangelzzZ", estado: "confirmado", frase: "Los ángeles también afilan espadas." },
         { numero: 4, nick: "dnnial", estado: "confirmado", frase: "El silencio es mi arma más afilada." },
         { numero: 5, nick: "SloppyRacketeer", estado: "confirmado", frase: "Juego sucio, pero jamás pierdo la sonrisa." },
+        { numero: 6, nick: "Razordead01", estado: "confirmado", frase: "No vengo a jugar: vengo a que la muerte aprenda mi nombre." },
 
-        { numero: 6, nick: "KarmaticWolf", estado: "por-revelar", frase: "El karma no existe. Yo lo cobro." },
         { numero: 7, nick: "VillaNova", estado: "por-revelar", frase: "Reconstruiré el mundo sobre tus ruinas." },
         { numero: 8, nick: "DraxenBlack", estado: "por-revelar", frase: "La oscuridad me enseñó a ver." },
-        { numero: 9, nick: "LunariaVT", estado: "por-revelar", frase: "Nací en la luna equivocada." },
+        { numero: 9, nick: "LunariaVT", estado: "por-revelar", frase: "Nací bajo una luz que ya no existe." },
         { numero: 10, nick: "SombraEterna", estado: "por-revelar", frase: "Mi sombra te encontrará primero." },
         { numero: 11, nick: "Ithanox", estado: "por-revelar", frase: "No corro. Persigo." },
         { numero: 12, nick: "MelancolíaX", estado: "por-revelar", frase: "Cada bloque que rompo es un recuerdo." },
@@ -3763,13 +4084,21 @@
         .trim();
 
       const skinURL = (nick, size) =>
-        "https://mc-heads.net/body/" + encodeURIComponent(nick) + "/" + size;
+        EVENT_CONFIG.skinRenderer + encodeURIComponent(nick) + "/body?size=" + size;
+
+      const UNREVEALED_NICK = "???";
+      const UNREVEALED_CARD_QUOTE = "«Identidad clasificada hasta el anuncio oficial.»";
+      const UNREVEALED_MODAL_QUOTE = "«Expediente sellado por orden de Griend.»";
+      const isConfirmedPlayer = (player) => player.estado === "confirmado";
+      const displayNick = (player) => isConfirmedPlayer(player) ? player.nick : UNREVEALED_NICK;
+      const skinFor = (player, size) =>
+        skinURL(isConfirmedPlayer(player) ? player.nick : EVENT_CONFIG.unrevealedSkin, size);
 
       function attachSkinFallback(img) {
-        let step = 0;
         img.addEventListener("error", () => {
-          step += 1;
-          if (step === 1 && !/\/Steve\//.test(img.src)) {
+          const step = Number(img.dataset.fallbackStep || 0);
+          if (img.dataset.allowSteve !== "false" && step === 0 && !/\/Steve\//.test(img.src)) {
+            img.dataset.fallbackStep = "1";
             img.src = skinURL("Steve", img.dataset.size || "180");
             return;
           }
@@ -3789,30 +4118,38 @@
         seenNumbers.add(player.numero);
 
         const number = pad(player.numero);
-        const isConfirmed = player.estado === "confirmado";
+        const confirmed = isConfirmedPlayer(player);
+        const visibleNick = displayNick(player);
         const card = document.createElement("button");
         card.type = "button";
-        card.className = "member-card";
+        card.className = "member-card" + (confirmed ? "" : " member-card--unrevealed");
         card.dataset.index = String(memberCards.length);
-        card.setAttribute("aria-label", "Ver ficha de " + player.nick + ", participante número " + player.numero);
+        card.setAttribute(
+          "aria-label",
+          confirmed
+            ? "Ver ficha de " + player.nick + ", participante número " + player.numero
+            : "Ver ficha de un participante por revelar, número " + player.numero
+        );
 
         card.innerHTML =
           '<span class="member-glare" aria-hidden="true"></span>' +
           '<span class="member-top">' +
             '<span class="member-number">#' + number + '</span>' +
-            (isConfirmed
+            (confirmed
               ? '<span class="state-chip state-chip--alive"><i aria-hidden="true"></i>VIVO</span>'
               : '<span class="state-chip state-chip--unrevealed">POR REVELAR</span>') +
           '</span>' +
           '<span class="member-skin">' +
-            '<img src="' + skinURL(player.nick, 180) + '" alt="Skin de ' + escapeHTML(player.nick) + '" loading="lazy" decoding="async" data-size="180">' +
+            '<img src="' + skinFor(player, 180) + '" alt="' +
+              (confirmed ? "Skin de " + escapeHTML(player.nick) : "Silueta clasificada de un participante por revelar") +
+              '" loading="lazy" decoding="async" data-size="180" data-allow-steve="' + (confirmed ? "true" : "false") + '">' +
           '</span>' +
           '<span class="member-body">' +
-            '<span class="member-name">' + escapeHTML(player.nick) + '</span>' +
-            '<span class="member-quote">«' + escapeHTML(player.frase) + '»</span>' +
+            '<span class="member-name">' + escapeHTML(visibleNick) + '</span>' +
+            '<span class="member-quote">' + escapeHTML(confirmed ? "«" + player.frase + "»" : UNREVEALED_CARD_QUOTE) + '</span>' +
             '<span class="member-foot">' +
-              (isConfirmed ? '<span class="confirm-tag">CONFIRMADO</span>' : '<span></span>') +
-              '<span class="view-hint">' + (isConfirmed ? 'VER FICHA ↗' : 'VER FICHA ↗') + '</span>' +
+              (confirmed ? '<span class="confirm-tag">CONFIRMADO</span>' : '<span></span>') +
+              '<span class="view-hint">VER FICHA ↗</span>' +
             '</span>' +
           '</span>';
 
@@ -3838,6 +4175,37 @@
         if (key === "por-revelar") node.textContent = String(pendingTotal);
       });
 
+      dom.membersSummary.textContent = confirmedTotal + " confirmados · " + pendingTotal + " por revelar";
+
+      /* ---------- Alianzas destacadas en portada ---------- */
+      if (dom.heroSponsorsRow) {
+        $$(".sponsor-card").forEach((card) => {
+          const logo = card.querySelector(".sponsor-logo");
+          const link = card.querySelector(".sponsor-link");
+          const name = card.querySelector("h3");
+          if (!logo || !link || !name) return;
+
+          const anchor = document.createElement("a");
+          anchor.className = "hero-sponsor";
+          anchor.href = link.href;
+          anchor.target = "_blank";
+          anchor.rel = "noopener noreferrer";
+          anchor.title = name.textContent;
+          anchor.setAttribute("aria-label", name.textContent + " — sitio oficial");
+          anchor.style.setProperty("--brand", card.style.getPropertyValue("--brand"));
+          anchor.style.setProperty("--brand-rgb", card.style.getPropertyValue("--brand-rgb"));
+
+          const clone = logo.cloneNode(true);
+          clone.querySelectorAll("title").forEach((title) => title.remove());
+          clone.removeAttribute("aria-labelledby");
+          clone.removeAttribute("role");
+          clone.setAttribute("aria-hidden", "true");
+          clone.setAttribute("focusable", "false");
+          anchor.appendChild(clone);
+          dom.heroSponsorsRow.appendChild(anchor);
+        });
+      }
+
       /* ---------- Búsqueda + filtros ---------- */
       const filterButtons = $$(".filter-btn");
       let activeFilter = "all";
@@ -3852,7 +4220,10 @@
             (activeFilter === "confirmado" && player.estado === "confirmado") ||
             (activeFilter === "por-revelar" && player.estado !== "confirmado");
 
-          const haystack = normalize(player.nick + " " + player.frase + " #" + pad(player.numero));
+          const searchable = isConfirmedPlayer(player)
+            ? player.nick + " " + player.frase
+            : "por revelar identidad clasificada " + UNREVEALED_NICK;
+          const haystack = normalize(searchable + " #" + pad(player.numero));
           const matchesQuery = activeQuery === "" || haystack.includes(activeQuery);
 
           const show = matchesFilter && matchesQuery;
@@ -3921,21 +4292,41 @@
 
       function openMemberModal(player, trigger) {
         lastFocused = trigger || null;
+        const confirmed = isConfirmedPlayer(player);
 
         dom.modalNumber.textContent = "PARTICIPANTE #" + pad(player.numero);
-        dom.modalName.textContent = player.nick;
-        dom.modalQuote.textContent = "«" + player.frase + "»";
+        dom.modalName.textContent = displayNick(player);
+        dom.modalQuote.textContent = confirmed ? "«" + player.frase + "»" : UNREVEALED_MODAL_QUOTE;
 
         dom.modalChips.innerHTML =
-          '<span class="state-chip ' + (player.estado === "confirmado" ? "state-chip--alive" : "state-chip--unrevealed") + '">' +
-            (player.estado === "confirmado" ? '<i aria-hidden="true"></i>VIVO' : "POR REVELAR") +
+          '<span class="state-chip ' + (confirmed ? "state-chip--alive" : "state-chip--unrevealed") + '">' +
+            (confirmed ? '<i aria-hidden="true"></i>VIVO' : "POR REVELAR") +
           '</span>' +
-          (player.estado === "confirmado" ? '<span class="confirm-tag">CONFIRMADO</span>' : "");
+          (confirmed ? '<span class="confirm-tag">CONFIRMADO</span>' : "");
 
         dom.modalSkinSide.classList.remove("skin-missing");
+        dom.modalSkinSide.classList.toggle("is-classified", !confirmed);
         dom.modalSkin.dataset.size = "320";
-        dom.modalSkin.alt = "Skin de " + player.nick;
-        dom.modalSkin.src = skinURL(player.nick, 320);
+        dom.modalSkin.dataset.allowSteve = confirmed ? "true" : "false";
+        delete dom.modalSkin.dataset.fallbackStep;
+        dom.modalSkin.alt = confirmed
+          ? "Skin de " + player.nick
+          : "Silueta clasificada de un participante por revelar";
+        dom.modalSkin.src = skinFor(player, 320);
+
+        dom.modalLives.textContent = "1/1";
+        dom.modalDays.textContent = confirmed ? "0" : "—";
+        dom.modalStatus.textContent = confirmed ? "Listo para el inicio" : "Por revelar";
+
+        if (confirmed) {
+          dom.modalNameMc.href = EVENT_CONFIG.nameMcProfile + encodeURIComponent(player.nick);
+          dom.modalNameMc.setAttribute("aria-label", "Ver perfil de " + player.nick + " en NameMC");
+          dom.modalNameMc.hidden = false;
+        } else {
+          dom.modalNameMc.hidden = true;
+          dom.modalNameMc.setAttribute("href", "#");
+          dom.modalNameMc.setAttribute("aria-label", "Perfil de NameMC no disponible hasta el anuncio oficial");
+        }
 
         if (typeof dom.memberModal.showModal === "function") {
           dom.memberModal.showModal();
@@ -4060,6 +4451,168 @@
         );
         dom.soundState.textContent = nextState ? "AUDIO ON" : "AUDIO OFF";
         showToast(nextState ? "Audio activado: el reloj ya late contigo." : "Audio desactivado.");
+      });
+
+      /* ---------- Ambiente tétrico (Web Audio) ---------- */
+      const AmbienceEngine = {
+        ctx: null,
+        master: null,
+        sources: [],
+        chimeTimer: 0,
+        enabled: false,
+
+        ensure() {
+          if (this.ctx) return this.ctx;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          try {
+            this.ctx = new AudioCtx();
+          } catch (error) {
+            this.ctx = null;
+          }
+          return this.ctx;
+        },
+
+        start() {
+          const ctx = this.ensure();
+          if (!ctx) return false;
+          if (ctx.state === "suspended") ctx.resume();
+          if (this.enabled) return true;
+          this.enabled = true;
+
+          const now = ctx.currentTime;
+          const master = ctx.createGain();
+          master.gain.setValueAtTime(0.0001, now);
+          master.gain.exponentialRampToValueAtTime(0.075, now + 3.5);
+          master.connect(ctx.destination);
+          this.master = master;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.value = 210;
+          filter.Q.value = 0.9;
+          filter.connect(master);
+          this.sources.push(filter);
+
+          [43.65, 44.18, 87.31].forEach((frequency, index) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = index === 2 ? "triangle" : "sine";
+            osc.frequency.value = frequency;
+            gain.gain.value = index === 2 ? 0.16 : 0.46;
+            osc.connect(gain).connect(filter);
+            osc.start(now);
+            this.sources.push(osc, gain);
+          });
+
+          const noiseLength = Math.floor(ctx.sampleRate * 2.4);
+          const noiseBuffer = ctx.createBuffer(1, noiseLength, ctx.sampleRate);
+          const noiseData = noiseBuffer.getChannelData(0);
+          let lastSample = 0;
+          for (let i = 0; i < noiseLength; i += 1) {
+            const white = Math.random() * 2 - 1;
+            lastSample = (lastSample + 0.018 * white) / 1.018;
+            noiseData[i] = Math.max(-1, Math.min(1, lastSample * 3.4));
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = noiseBuffer;
+          noise.loop = true;
+          const noiseFilter = ctx.createBiquadFilter();
+          noiseFilter.type = "bandpass";
+          noiseFilter.frequency.value = 310;
+          noiseFilter.Q.value = 0.62;
+          const noiseGain = ctx.createGain();
+          noiseGain.gain.value = 0.13;
+          noise.connect(noiseFilter).connect(noiseGain).connect(master);
+          noise.start(now);
+          this.sources.push(noise, noiseFilter, noiseGain);
+
+          const lfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          lfo.frequency.value = 0.057;
+          lfoGain.gain.value = 72;
+          lfo.connect(lfoGain).connect(filter.frequency);
+          lfo.start(now);
+          this.sources.push(lfo, lfoGain);
+
+          const scheduleChime = () => {
+            if (!this.enabled) return;
+            const at = ctx.currentTime;
+            const notes = [174.61, 196, 233.08, 261.63, 311.13];
+            const frequency = notes[Math.floor(Math.random() * notes.length)];
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(frequency, at);
+            osc.frequency.exponentialRampToValueAtTime(frequency * 0.985, at + 4.2);
+            gain.gain.setValueAtTime(0.0001, at);
+            gain.gain.exponentialRampToValueAtTime(0.032, at + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, at + 4.6);
+            osc.connect(gain).connect(master);
+            osc.start(at);
+            osc.stop(at + 4.8);
+            this.chimeTimer = window.setTimeout(scheduleChime, 8000 + Math.random() * 9000);
+          };
+
+          this.chimeTimer = window.setTimeout(scheduleChime, 2800);
+          return true;
+        },
+
+        stop() {
+          this.enabled = false;
+          clearTimeout(this.chimeTimer);
+          const ctx = this.ctx;
+          const master = this.master;
+          this.master = null;
+          if (ctx && master) {
+            const now = ctx.currentTime;
+            master.gain.cancelScheduledValues(now);
+            master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+            master.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
+          }
+
+          const nodes = this.sources;
+          this.sources = [];
+          window.setTimeout(() => {
+            nodes.forEach((node) => {
+              try {
+                if (typeof node.stop === "function") node.stop();
+              } catch (error) { /* nodo ya detenido */ }
+              try {
+                node.disconnect();
+              } catch (error) { /* nodo ya desconectado */ }
+            });
+            if (master) {
+              try { master.disconnect(); } catch (error) { /* ya desconectado */ }
+            }
+          }, 780);
+        }
+      };
+
+      dom.ambientToggle.addEventListener("click", () => {
+        const nextState = !AmbienceEngine.enabled;
+        if (nextState) {
+          const started = AmbienceEngine.start();
+          if (!started) {
+            showToast("Tu navegador no permite audio en este momento.");
+            return;
+          }
+        } else {
+          AmbienceEngine.stop();
+        }
+
+        dom.ambientToggle.classList.toggle("is-on", nextState);
+        dom.ambientToggle.setAttribute("aria-pressed", nextState ? "true" : "false");
+        dom.ambientToggle.setAttribute(
+          "aria-label",
+          nextState ? "Desactivar ambiente tétrico" : "Activar ambiente tétrico"
+        );
+        dom.ambientState.textContent = nextState ? "TÉTRICO ON" : "TÉTRICO OFF";
+        showToast(
+          nextState
+            ? "Ambiente activado: algo respira detrás de la piedra."
+            : "Ambiente tétrico desactivado."
+        );
       });
 
       /* ---------- Brasas (canvas) ---------- */

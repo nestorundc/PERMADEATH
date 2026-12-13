@@ -1,0 +1,4269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+
+  <title>PERMADEATH | Portal Oficial — Minecraft Hardcore 2027</title>
+  <meta name="description" content="PERMADEATH: una sola vida, sin segundas oportunidades. 40 participantes, 30 días de infierno y un único amanecer. Cuenta regresiva al 15 de enero de 2027, 12:00 PM (Perú).">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PERMADEATH">
+  <meta property="og:title" content="PERMADEATH — 1 VIDA. SIN SEGUNDAS OPORTUNIDADES.">
+  <meta property="og:description" content="La Luna de Sangre ha despertado. 40 almas, 30 días de infierno y un solo destino. El 15 de enero de 2027 comienza PERMADEATH.">
+  <meta property="og:image" content="banner.jpg">
+  <meta property="og:image:alt" content="Banner oficial de PERMADEATH">
+  <meta property="og:image:width" content="1344">
+  <meta property="og:image:height" content="756">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PERMADEATH — 1 VIDA. SIN SEGUNDAS OPORTUNIDADES.">
+  <meta name="twitter:description" content="40 almas. 30 días. Una sola vida. 15.01.2027 · 12:00 PM (Perú).">
+  <meta name="twitter:image" content="banner.jpg">
+  <meta name="theme-color" content="#8B0000">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Chakra+Petch:wght@300;400;500;600;700&amp;family=Cinzel:wght@500;600;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://mc-heads.net" crossorigin>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080302'/%3E%3Cpath d='M32 8 56 32 32 56 8 32Z' fill='none' stroke='%23D4AF37' stroke-width='2'/%3E%3Cpath d='M32 18v28M22 28h20M24 42l16-20' fill='none' stroke='%23FF4500' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "name": "PERMADEATH",
+      "description": "Evento de Minecraft Hardcore: 40 participantes, una sola vida y 30 días de dificultad extrema. Sin segundas oportunidades.",
+      "startDate": "2027-01-15T12:00:00-05:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+      "image": ["banner.jpg"],
+      "location": {
+        "@type": "VirtualLocation",
+        "url": "https://discord.com"
+      }
+    }
+  </script>
+
+  <style>
+    /* ============================================================
+       PERMADEATH · PORTAL OFICIAL 2027
+       HTML5 + CSS3 + JavaScript puro — sin frameworks
+       ============================================================ */
+
+    :root {
+      --black: #050202;
+      --ink: #080303;
+      --coal: #0d0504;
+      --red: #8b0000;
+      --red-deep: #4d0000;
+      --red-bright: #c41212;
+      --orange: #ff4500;
+      --orange-soft: #ff7a1a;
+      --gold: #d4af37;
+      --gold-soft: #f0d58c;
+      --gold-dim: rgba(212, 175, 55, .22);
+      --cream: #fff6df;
+      --muted: #b9aa98;
+      --muted-dim: #8d7f70;
+      --emerald: #4cf29a;
+      --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+      --mono: "Chakra Petch", "Consolas", "Courier New", monospace;
+      --serif: "Cinzel", "Palatino Linotype", Georgia, serif;
+      --prose: "EB Garamond", Georgia, "Times New Roman", serif;
+      --header-h: 68px;
+      --shell: 1240px;
+      --timer-size: clamp(1.85rem, min(9vw, 11.4vh), 8.4rem);
+    }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html {
+      color-scheme: dark;
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 16px);
+      background: var(--black);
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 105%, rgba(139, 0, 0, .32), transparent 48%),
+        #050202;
+      color: var(--cream);
+      font-family: var(--mono);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 115%, rgba(255, 69, 0, .13), transparent 44%),
+        radial-gradient(ellipse at 50% -10%, rgba(139, 0, 0, .15), transparent 45%);
+      mix-blend-mode: screen;
+    }
+
+    ::selection { background: var(--orange); color: #180500; }
+
+    a, button, input { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    svg { display: block; }
+    [hidden] { display: none !important; }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-soft);
+      outline-offset: 4px;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ---------- Fondo cinematográfico ---------- */
+
+    .cinematic-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 118%, #3b0803 0%, #150302 38%, #050202 76%),
+        linear-gradient(180deg, #080303, #1b0503 54%, #050202);
+    }
+
+    .scene-art {
+      position: absolute;
+      inset: -5%;
+      background-image: url("banner.jpg");
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center 36%;
+      transform: scale(1.06) translate3d(var(--bg-x, 0px), var(--bg-y, 0px), 0);
+      transform-origin: center center;
+      transition: transform 1.1s cubic-bezier(.18, .7, .2, 1);
+      filter: brightness(.55) contrast(1.06) saturate(.92);
+      will-change: transform;
+    }
+
+    .scene-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(3, 1, 1, .63) 0%, rgba(5, 2, 2, .18) 35%, rgba(5, 2, 2, .30) 58%, rgba(3, 1, 1, .84) 100%),
+        radial-gradient(ellipse at 50% 20%, rgba(255, 98, 22, .12), transparent 42%),
+        radial-gradient(ellipse at 50% 110%, rgba(139, 0, 0, .52), transparent 58%);
+    }
+
+    .scene-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 29%, rgba(0, 0, 0, .35) 64%, rgba(0, 0, 0, .87) 100%);
+    }
+
+    .scene-grain {
+      position: absolute;
+      inset: -50%;
+      opacity: .055;
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.85'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+    }
+
+    .scene-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .scene-glow--top {
+      width: 48vw; height: 26vw;
+      left: 26%; top: -14vw;
+      background: rgba(139, 0, 0, .28);
+      animation: ambientBreathe 9s ease-in-out infinite;
+    }
+
+    .scene-glow--bottom {
+      width: 68vw; height: 22vw;
+      left: 16%; bottom: -12vw;
+      background: rgba(255, 69, 0, .14);
+      animation: ambientBreathe 12s ease-in-out infinite reverse;
+    }
+
+    #emberCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .live-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(ellipse at center, rgba(196, 18, 18, .3), transparent 62%);
+    }
+
+    /* ---------- Header / navegación sticky ---------- */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      border-bottom: 1px solid rgba(212, 175, 55, .12);
+      background: linear-gradient(180deg, rgba(7, 2, 2, .82), rgba(7, 2, 2, .58));
+      backdrop-filter: blur(18px) saturate(120%);
+      -webkit-backdrop-filter: blur(18px) saturate(120%);
+      transition: background .4s ease, box-shadow .4s ease, border-color .4s ease;
+    }
+
+    .site-header.is-scrolled {
+      border-color: rgba(212, 175, 55, .22);
+      background: linear-gradient(180deg, rgba(5, 2, 2, .94), rgba(7, 2, 2, .82));
+      box-shadow: 0 18px 44px rgba(0, 0, 0, .38);
+    }
+
+    .site-header-inner {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2.4vw, 32px);
+      width: 100%;
+      max-width: 1720px;
+      min-height: 68px;
+      margin: 0 auto;
+      padding:
+        env(safe-area-inset-top)
+        clamp(14px, 3vw, 48px)
+        0;
+    }
+
+    .brand {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-soft);
+      text-decoration: none;
+    }
+
+    .brand-emblem {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      color: var(--gold);
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, .2));
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      line-height: 1;
+    }
+
+    .brand-kicker {
+      color: rgba(255, 235, 202, .46);
+      font-family: var(--serif);
+      font-size: 6px;
+      font-weight: 600;
+      letter-spacing: .26em;
+      white-space: nowrap;
+    }
+
+    .brand-name {
+      color: rgba(255, 244, 223, .92);
+      font-family: var(--serif);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      white-space: nowrap;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 1px;
+      margin-inline: auto;
+    }
+
+    .site-nav a {
+      position: relative;
+      padding: 9px clamp(7px, .9vw, 12px);
+      color: rgba(205, 191, 170, .58);
+      font-family: var(--mono);
+      font-size: clamp(.55rem, .62vw, .64rem);
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: color .28s ease;
+    }
+
+    .site-nav a::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transform: scaleX(.4);
+      transition: opacity .28s ease, transform .28s ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a[aria-current="location"] { color: var(--gold-soft); }
+
+    .site-nav a:hover::after,
+    .site-nav a[aria-current="location"]::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 9px;
+      margin-left: auto;
+    }
+
+    .nav-discord {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 15px;
+      border: 1px solid rgba(247, 226, 164, .55);
+      border-radius: 2px;
+      background: linear-gradient(180deg, #f6e3a4 0%, #d8b64a 46%, #b08c1f 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .48),
+        0 6px 18px rgba(0, 0, 0, .35);
+      color: #1a0b02;
+      font-family: var(--mono);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      line-height: 1;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: filter .3s ease, transform .3s ease, box-shadow .3s ease;
+    }
+
+    .nav-discord svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+    }
+
+    .nav-discord:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .55),
+        0 10px 24px rgba(0, 0, 0, .42),
+        0 0 22px rgba(212, 175, 55, .25);
+    }
+
+    .nav-discord .short-label { display: none; }
+
+    .sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 11px;
+      border: 1px solid rgba(212, 175, 55, .18);
+      border-radius: 999px;
+      background: rgba(12, 4, 3, .45);
+      color: rgba(214, 197, 173, .5);
+      font-family: var(--mono);
+      font-size: 7px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      cursor: pointer;
+      transition: color .3s ease, border-color .3s ease, background .3s ease;
+    }
+
+    .sound-toggle:hover {
+      color: var(--gold-soft);
+      border-color: rgba(212, 175, 55, .4);
+    }
+
+    .sound-toggle.is-on {
+      color: var(--gold-soft);
+      border-color: rgba(212, 175, 55, .48);
+      background: rgba(30, 12, 5, .55);
+    }
+
+    .audio-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .audio-bars i {
+      display: block;
+      width: 2px;
+      height: 4px;
+      border-radius: 1px;
+      background: currentColor;
+      transition: height .25s ease;
+    }
+
+    .sound-toggle.is-on .audio-bars i {
+      animation: equalizer .85s ease-in-out infinite alternate;
+    }
+
+    .sound-toggle.is-on .audio-bars i:nth-child(1) { animation-delay: -.2s; }
+    .sound-toggle.is-on .audio-bars i:nth-child(2) { animation-delay: -.5s; }
+    .sound-toggle.is-on .audio-bars i:nth-child(3) { animation-delay: -.1s; }
+    .sound-toggle.is-on .audio-bars i:nth-child(4) { animation-delay: -.35s; }
+
+    .sound-copy { white-space: nowrap; }
+
+    /* ---------- Hero ---------- */
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - var(--header-h));
+      min-height: calc(100svh - var(--header-h));
+      padding:
+        clamp(26px, 5vh, 58px)
+        clamp(16px, 4vw, 48px)
+        clamp(26px, 5vh, 56px);
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(1320px, 100%);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      max-width: 100%;
+      gap: .3rem .6rem;
+      padding: .58rem 1.15rem;
+      border: 1px solid rgba(212, 175, 55, .16);
+      border-radius: 2px;
+      background: linear-gradient(180deg, rgba(24, 7, 4, .58), rgba(9, 3, 2, .38));
+      box-shadow: inset 0 1px 0 rgba(255, 246, 223, .035);
+      color: rgba(233, 213, 174, .74);
+      font-family: var(--serif);
+      font-size: clamp(.46rem, .6vw, .58rem);
+      font-weight: 600;
+      letter-spacing: .19em;
+      line-height: 1.5;
+      text-transform: uppercase;
+      animation: revealDown .9s .1s cubic-bezier(.2, .75, .2, 1) both;
+    }
+
+    .eyebrow .sep {
+      color: rgba(212, 175, 55, .65);
+      font-size: .8em;
+      line-height: 1;
+      text-indent: 0;
+    }
+
+    .title-wrap {
+      position: relative;
+      margin-top: clamp(8px, 1.2vh, 14px);
+    }
+
+    .title-wrap::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 86%;
+      height: 74%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 69, 0, .17), transparent 66%);
+      filter: blur(38px);
+      pointer-events: none;
+    }
+
+    .title {
+      position: relative;
+      margin: 0;
+      background:
+        linear-gradient(180deg, #fff9ec 0%, #f6d98a 24%, #d4af37 44%, #ff7a1a 68%, #a31200 88%, #5c0800 100%);
+      background-size: 100% 180%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: var(--display);
+      font-size: clamp(3.6rem, 10.8vw, 10.6rem);
+      font-weight: 400;
+      letter-spacing: .045em;
+      line-height: .82;
+      text-indent: .045em;
+      filter:
+        drop-shadow(0 4px 0 rgba(20, 2, 0, .55))
+        drop-shadow(0 18px 44px rgba(255, 69, 0, .24));
+      animation:
+        titleArrive 1.1s .16s cubic-bezier(.16, .8, .2, 1) both,
+        magmaShift 8s 1.3s ease-in-out infinite;
+    }
+
+    .edition {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: clamp(4px, .8vh, 9px);
+      color: rgba(229, 201, 137, .58);
+      font-family: var(--serif);
+      font-size: clamp(.5rem, .66vw, .62rem);
+      font-weight: 600;
+      letter-spacing: .4em;
+      line-height: 1.4;
+      text-indent: .4em;
+      text-transform: uppercase;
+      animation: revealUp .9s .34s cubic-bezier(.2, .75, .2, 1) both;
+    }
+
+    .edition span[aria-hidden] {
+      color: rgba(212, 175, 55, .42);
+      letter-spacing: 0;
+      text-indent: 0;
+    }
+
+    .subtitle {
+      max-width: 580px;
+      margin: clamp(8px, 1.2vh, 13px) auto 0;
+      color: rgba(220, 203, 178, .66);
+      font-family: var(--prose);
+      font-size: clamp(.92rem, 1.15vw, 1.06rem);
+      font-weight: 400;
+      letter-spacing: .015em;
+      line-height: 1.5;
+      animation: revealUp .9s .4s cubic-bezier(.2, .75, .2, 1) both;
+    }
+
+    /* ---------- Contador ---------- */
+
+    .countdown {
+      width: 100%;
+      margin-top: clamp(16px, 2.6vh, 26px);
+      scroll-margin-top: calc(var(--header-h) + 20px);
+      animation: revealUp 1s .46s cubic-bezier(.2, .75, .2, 1) both;
+    }
+
+    .clock-shell {
+      position: relative;
+      padding: clamp(9px, 1.4vh, 15px) clamp(2px, .5vw, 10px) clamp(10px, 1.5vh, 16px);
+      border-top: 1px solid rgba(212, 175, 55, .14);
+      border-bottom: 1px solid rgba(212, 175, 55, .14);
+      background: linear-gradient(90deg, transparent, rgba(20, 6, 3, .3) 7%, rgba(20, 6, 3, .3) 93%, transparent);
+    }
+
+    .clock-shell::before,
+    .clock-shell::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: 34%;
+      height: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, rgba(240, 213, 140, .45), transparent);
+      pointer-events: none;
+    }
+
+    .clock-shell::before { top: -1px; }
+    .clock-shell::after { bottom: -1px; }
+
+    .corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: rgba(212, 175, 55, .55);
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .corner--tl { top: -1px; left: 0; border-width: 1px 0 0 1px; }
+    .corner--tr { top: -1px; right: 0; border-width: 1px 1px 0 0; }
+    .corner--bl { bottom: -1px; left: 0; border-width: 0 0 1px 1px; }
+    .corner--br { bottom: -1px; right: 0; border-width: 0 1px 1px 0; }
+
+    .timer {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: clamp(0px, .35vw, 6px);
+      margin: 0 auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .time-value {
+      display: block;
+      background:
+        linear-gradient(180deg, #fff4df 0%, #ffd98f 30%, #ff9a3d 58%, #ff4500 78%, #a81500 100%);
+      background-size: 100% 210%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: var(--display);
+      font-size: var(--timer-size);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: .92;
+      text-align: center;
+      filter:
+        drop-shadow(0 0 18px rgba(255, 69, 0, .3))
+        drop-shadow(0 3px 0 rgba(24, 3, 0, .5));
+      animation: magmaShift 7s ease-in-out infinite;
+    }
+
+    .time-label {
+      margin-top: clamp(4px, .7vh, 8px);
+      color: rgba(212, 175, 55, .5);
+      font-family: var(--mono);
+      font-size: clamp(.38rem, .54vw, .5rem);
+      font-weight: 500;
+      letter-spacing: .2em;
+      line-height: 1;
+      text-indent: .2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .time-separator {
+      margin-top: calc(var(--timer-size) * .04);
+      color: rgba(212, 175, 55, .55);
+      font-family: var(--display);
+      font-size: calc(var(--timer-size) * .46);
+      font-weight: 400;
+      line-height: 1;
+      animation: colonBlink 1.6s steps(1, end) infinite;
+    }
+
+    .countdown-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 5px clamp(10px, 1.8vw, 22px);
+      margin-top: clamp(8px, 1.3vh, 13px);
+      padding-top: clamp(8px, 1.3vh, 12px);
+      border-top: 1px solid rgba(212, 175, 55, .08);
+      color: rgba(197, 178, 152, .48);
+      font-family: var(--mono);
+      font-size: clamp(.44rem, .58vw, .54rem);
+      font-weight: 500;
+      letter-spacing: .16em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .status-line::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 8px rgba(255, 69, 0, .8);
+      animation: statusPulse 2.4s ease-in-out infinite;
+    }
+
+    .target-line { color: rgba(220, 197, 157, .55); white-space: nowrap; }
+
+    /* ---------- Estado en vivo ---------- */
+
+    .event-live {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(8px, 1.3vh, 13px);
+      padding: clamp(10px, 2vh, 20px) 6px;
+    }
+
+    .live-kicker {
+      color: rgba(240, 213, 140, .72);
+      font-family: var(--serif);
+      font-size: clamp(.48rem, .62vw, .6rem);
+      font-weight: 600;
+      letter-spacing: .34em;
+      text-indent: .34em;
+      text-transform: uppercase;
+    }
+
+    .event-live h2 {
+      max-width: 1100px;
+      margin: 0;
+      background: linear-gradient(180deg, #fff3dc 0%, #ffb36b 28%, #ff4500 56%, #c41212 82%, #7a0303 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: var(--display);
+      font-size: clamp(1.9rem, 4.4vw, 4.2rem);
+      font-weight: 400;
+      letter-spacing: .03em;
+      line-height: .98;
+      filter:
+        drop-shadow(0 0 24px rgba(255, 69, 0, .4))
+        drop-shadow(0 0 60px rgba(196, 18, 18, .35));
+      animation: gatePulse 1.8s ease-in-out infinite;
+    }
+
+    .event-live p {
+      max-width: 560px;
+      margin: 0;
+      color: rgba(229, 207, 176, .62);
+      font-family: var(--mono);
+      font-size: clamp(.56rem, .74vw, .68rem);
+      letter-spacing: .1em;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    body.is-live .scene-overlay {
+      animation: liveWash 2.6s ease-in-out infinite;
+    }
+
+    body.is-live .live-flash {
+      animation: gateFlash 1.8s ease-in-out infinite;
+    }
+
+    body.is-live .subtitle { display: none; }
+
+    /* ---------- CTA del hero ---------- */
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px clamp(10px, 1.6vw, 18px);
+      margin-top: clamp(16px, 2.6vh, 26px);
+      animation: revealUp .95s .56s cubic-bezier(.2, .75, .2, 1) both;
+    }
+
+    .discord-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 60px;
+      padding: 9px 22px 9px 18px;
+      overflow: hidden;
+      border: 1px solid rgba(240, 213, 140, .5);
+      border-radius: 2px;
+      background:
+        linear-gradient(180deg, rgba(255, 128, 34, .18), rgba(139, 0, 0, .34)),
+        rgba(16, 4, 2, .6);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 235, 195, .12),
+        0 16px 38px rgba(0, 0, 0, .4),
+        0 0 32px rgba(255, 69, 0, .08);
+      color: var(--cream);
+      text-decoration: none;
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+
+    .discord-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 32%, rgba(255, 241, 208, .16) 48%, transparent 62%);
+      transform: translateX(-120%);
+      transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+      pointer-events: none;
+    }
+
+    .discord-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(240, 213, 140, .85);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 235, 195, .18),
+        0 20px 44px rgba(0, 0, 0, .46),
+        0 0 40px rgba(255, 69, 0, .16);
+    }
+
+    .discord-btn:hover::before { transform: translateX(120%); }
+
+    .discord-icon {
+      flex: 0 0 auto;
+      width: 25px;
+      height: 25px;
+      color: var(--gold-soft);
+      filter: drop-shadow(0 0 6px rgba(240, 213, 140, .25));
+    }
+
+    .discord-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-align: left;
+    }
+
+    .discord-copy small {
+      color: rgba(240, 213, 140, .6);
+      font-family: var(--serif);
+      font-size: .48rem;
+      font-weight: 600;
+      letter-spacing: .22em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .discord-copy strong {
+      font-family: var(--display);
+      font-size: clamp(.82rem, 1.05vw, 1rem);
+      font-weight: 400;
+      letter-spacing: .09em;
+      line-height: 1;
+    }
+
+    .discord-arrow {
+      margin-left: 5px;
+      color: rgba(240, 213, 140, .7);
+      font-family: var(--mono);
+      font-size: 15px;
+      transition: transform .3s ease;
+    }
+
+    .discord-btn:hover .discord-arrow { transform: translateX(4px); }
+
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 60px;
+      padding: 9px 20px;
+      border: 1px solid rgba(212, 175, 55, .2);
+      border-radius: 2px;
+      background: rgba(10, 3, 2, .34);
+      color: rgba(225, 207, 176, .7);
+      font-family: var(--mono);
+      font-size: .58rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      line-height: 1.4;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .3s ease, border-color .3s ease, background .3s ease, transform .3s ease;
+    }
+
+    .ghost-btn svg {
+      width: 13px;
+      height: 13px;
+      color: var(--gold);
+    }
+
+    .ghost-btn:hover {
+      color: var(--gold-soft);
+      border-color: rgba(212, 175, 55, .45);
+      background: rgba(26, 8, 4, .45);
+      transform: translateY(-2px);
+    }
+
+    .cta-note {
+      margin: 0;
+      color: rgba(199, 180, 152, .38);
+      font-family: var(--mono);
+      font-size: .48rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .cta-note span { color: rgba(212, 175, 55, .42); }
+
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      margin-top: clamp(18px, 3.4vh, 34px);
+      color: rgba(205, 187, 159, .35);
+      font-family: var(--serif);
+      font-size: .46rem;
+      font-weight: 600;
+      letter-spacing: .3em;
+      line-height: 1.4;
+      text-decoration: none;
+      text-indent: .3em;
+      text-transform: uppercase;
+      transition: color .3s ease;
+      animation: revealUp 1s .9s cubic-bezier(.2, .75, .2, 1) both;
+    }
+
+    .scroll-cue::after {
+      content: "";
+      width: 1px;
+      height: 34px;
+      background: linear-gradient(180deg, rgba(212, 175, 55, .6), transparent);
+      animation: scrollLine 2.2s ease-in-out infinite;
+    }
+
+    .scroll-cue:hover { color: rgba(240, 213, 140, .7); }
+
+    /* ---------- Banda de datos ---------- */
+
+    .data-band {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid rgba(212, 175, 55, .12);
+      border-bottom: 1px solid rgba(212, 175, 55, .12);
+      background:
+        linear-gradient(180deg, rgba(14, 4, 3, .72), rgba(6, 2, 2, .6));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .data-band-inner {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: min(var(--shell), 100%);
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 48px);
+    }
+
+    .data-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: clamp(15px, 2.4vh, 23px) 10px;
+      text-align: center;
+    }
+
+    .data-item + .data-item::before {
+      content: "";
+      position: absolute;
+      top: 26%;
+      bottom: 26%;
+      left: 0;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(212, 175, 55, .22), transparent);
+    }
+
+    .data-value {
+      color: var(--gold-soft);
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 2.2vw, 2rem);
+      font-weight: 400;
+      letter-spacing: .06em;
+      line-height: 1;
+    }
+
+    .data-label {
+      color: rgba(197, 178, 152, .45);
+      font-family: var(--serif);
+      font-size: clamp(.38rem, .5vw, .47rem);
+      font-weight: 600;
+      letter-spacing: .22em;
+      line-height: 1.4;
+      text-indent: .22em;
+      text-transform: uppercase;
+    }
+
+    /* ---------- Estructura de secciones ---------- */
+
+    .section {
+      position: relative;
+      z-index: 2;
+      padding: clamp(66px, 9.5vh, 118px) clamp(18px, 4vw, 52px);
+    }
+
+    .section + .section {
+      border-top: 1px solid rgba(212, 175, 55, .075);
+    }
+
+    .section-inner {
+      position: relative;
+      width: min(var(--shell), 100%);
+      margin: 0 auto;
+    }
+
+    .section-inner--wide { width: min(1380px, 100%); }
+
+    .section-ghost {
+      position: absolute;
+      top: -0.28em;
+      right: 0;
+      z-index: -1;
+      color: transparent;
+      font-family: var(--display);
+      font-size: clamp(7rem, 17vw, 16rem);
+      line-height: .8;
+      -webkit-text-stroke: 1px rgba(212, 175, 55, .075);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .section-head {
+      max-width: 780px;
+      margin-bottom: clamp(26px, 4.2vh, 46px);
+    }
+
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: rgba(212, 175, 55, .62);
+      font-family: var(--serif);
+      font-size: clamp(.47rem, .58vw, .56rem);
+      font-weight: 600;
+      letter-spacing: .3em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: clamp(24px, 4vw, 44px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, .55));
+    }
+
+    .section-title {
+      margin: clamp(7px, 1.2vh, 12px) 0 0;
+      background: linear-gradient(180deg, #fff8e8 0%, #f0d58c 42%, #d4af37 70%, #b07d1c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: var(--display);
+      font-size: clamp(2.7rem, 5.8vw, 5.1rem);
+      font-weight: 400;
+      letter-spacing: .035em;
+      line-height: .9;
+      text-indent: .035em;
+    }
+
+    .section-lead {
+      max-width: 640px;
+      margin: clamp(10px, 1.8vh, 16px) 0 0;
+      color: rgba(205, 190, 169, .6);
+      font-family: var(--prose);
+      font-size: clamp(1rem, 1.25vw, 1.14rem);
+      line-height: 1.6;
+    }
+
+    .section-lead strong {
+      color: rgba(240, 213, 140, .82);
+      font-weight: 500;
+    }
+
+    /* ---------- LORE ---------- */
+
+    .lore-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(290px, .72fr);
+      gap: clamp(18px, 2.6vw, 34px);
+      align-items: start;
+    }
+
+    .lore-panel {
+      position: relative;
+      padding: clamp(28px, 4vw, 58px);
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, .24);
+      border-radius: 2px;
+      background:
+        radial-gradient(ellipse at 18% 0%, rgba(139, 0, 0, .22), transparent 45%),
+        radial-gradient(ellipse at 100% 100%, rgba(255, 69, 0, .06), transparent 48%),
+        linear-gradient(160deg, rgba(24, 12, 8, .92), rgba(9, 4, 3, .94) 45%, rgba(16, 6, 4, .96));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 239, 207, .04),
+        inset 0 0 90px rgba(0, 0, 0, .35),
+        0 30px 70px rgba(0, 0, 0, .3);
+    }
+
+    .lore-panel::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(212, 175, 55, .1);
+      pointer-events: none;
+    }
+
+    .lore-panel::after {
+      content: "";
+      position: absolute;
+      inset: -30% 40% 55% -25%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 69, 0, .09), transparent 65%);
+      filter: blur(30px);
+      pointer-events: none;
+    }
+
+    .rune-corner {
+      position: absolute;
+      z-index: 2;
+      width: clamp(22px, 3vw, 34px);
+      height: clamp(22px, 3vw, 34px);
+      color: rgba(212, 175, 55, .5);
+      pointer-events: none;
+    }
+
+    .rune-corner--tl { top: 14px; left: 14px; }
+    .rune-corner--tr { top: 14px; right: 14px; transform: rotate(90deg); }
+    .rune-corner--br { bottom: 14px; right: 14px; transform: rotate(180deg); }
+    .rune-corner--bl { bottom: 14px; left: 14px; transform: rotate(270deg); }
+
+    .lore-text {
+      position: relative;
+      z-index: 1;
+      color: rgba(220, 204, 181, .82);
+      font-family: var(--prose);
+      font-size: clamp(1.05rem, 1.45vw, 1.2rem);
+      font-weight: 400;
+      line-height: 1.78;
+    }
+
+    .lore-text p { margin: 0; }
+
+    .lore-text p + p { margin-top: 1.05em; }
+
+    .lore-text .drop-cap::first-letter {
+      float: left;
+      margin: .08em .12em 0 0;
+      background: linear-gradient(180deg, #f6e3a4, #c99b28 60%, #8a5c10);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: var(--serif);
+      font-size: 3.05em;
+      font-weight: 700;
+      line-height: .78;
+    }
+
+    .lore-text em {
+      color: rgba(255, 230, 189, .92);
+      font-style: italic;
+    }
+
+    .lore-text .blood {
+      color: #ff8a5c;
+      font-style: normal;
+    }
+
+    .lore-seal {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: clamp(22px, 3vh, 32px);
+      padding-top: 18px;
+      border-top: 1px solid rgba(212, 175, 55, .14);
+      color: rgba(212, 175, 55, .55);
+      font-family: var(--serif);
+      font-size: clamp(.44rem, .54vw, .52rem);
+      font-weight: 600;
+      letter-spacing: .26em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .lore-seal svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+      color: rgba(212, 175, 55, .6);
+    }
+
+    /* Muro de los caídos */
+
+    .fallen-wall {
+      position: sticky;
+      top: calc(var(--header-h) + 26px);
+      padding: clamp(22px, 2.6vw, 30px);
+      border: 1px solid rgba(212, 175, 55, .18);
+      border-radius: 2px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(139, 0, 0, .2), transparent 55%),
+        linear-gradient(180deg, rgba(19, 7, 5, .88), rgba(6, 2, 2, .92));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 239, 207, .035),
+        0 26px 60px rgba(0, 0, 0, .32);
+    }
+
+    .fallen-wall h3 {
+      margin: 0;
+      color: rgba(212, 175, 55, .68);
+      font-family: var(--serif);
+      font-size: clamp(.5rem, .6vw, .58rem);
+      font-weight: 600;
+      letter-spacing: .26em;
+      line-height: 1.5;
+      text-indent: .26em;
+      text-transform: uppercase;
+    }
+
+    .fallen-count {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .fallen-count strong {
+      background: linear-gradient(180deg, #f6e3a4, #c99b28 70%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: var(--display);
+      font-size: clamp(3.6rem, 5vw, 4.6rem);
+      font-weight: 400;
+      letter-spacing: .02em;
+      line-height: .8;
+    }
+
+    .fallen-count span {
+      color: rgba(197, 178, 152, .38);
+      font-family: var(--mono);
+      font-size: .46rem;
+      letter-spacing: .18em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .fallen-plaques {
+      display: grid;
+      gap: 6px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .fallen-plaques li {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      border: 1px solid rgba(212, 175, 55, .09);
+      background: linear-gradient(180deg, rgba(255, 246, 223, .025), rgba(0, 0, 0, .22));
+      color: rgba(212, 175, 55, .26);
+      font-family: var(--mono);
+      font-size: .46rem;
+      font-weight: 500;
+      letter-spacing: .3em;
+      text-indent: .3em;
+      text-transform: uppercase;
+    }
+
+    .fallen-plaques li::before,
+    .fallen-plaques li::after {
+      content: "✦";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(212, 175, 55, .17);
+      font-size: .5rem;
+      letter-spacing: 0;
+      text-indent: 0;
+    }
+
+    .fallen-plaques li::before { left: 10px; }
+    .fallen-plaques li::after { right: 10px; }
+
+    .fallen-note {
+      margin: 16px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(212, 175, 55, .1);
+      color: rgba(197, 178, 152, .42);
+      font-family: var(--prose);
+      font-size: .86rem;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    /* Fases */
+
+    .phase-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 20px;
+      margin: clamp(38px, 6vh, 58px) 0 clamp(14px, 2vh, 20px);
+      padding-top: clamp(26px, 4vh, 38px);
+      border-top: 1px solid rgba(212, 175, 55, .12);
+    }
+
+    .phase-head h3 {
+      margin: 0;
+      color: rgba(240, 213, 140, .82);
+      font-family: var(--serif);
+      font-size: clamp(.6rem, .78vw, .74rem);
+      font-weight: 600;
+      letter-spacing: .24em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .phase-head p {
+      margin: 0;
+      color: rgba(197, 178, 152, .38);
+      font-family: var(--mono);
+      font-size: clamp(.42rem, .54vw, .5rem);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(9px, 1.2vw, 14px);
+      align-items: start;
+    }
+
+    .phase-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 236px;
+      padding: clamp(18px, 2vw, 24px) clamp(16px, 1.8vw, 21px);
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, .13);
+      border-radius: 2px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(139, 0, 0, .12), transparent 58%),
+        linear-gradient(170deg, rgba(20, 8, 6, .74), rgba(8, 3, 2, .82));
+      box-shadow: inset 0 1px 0 rgba(255, 246, 223, .03);
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition:
+        border-color .35s ease,
+        transform .35s ease,
+        box-shadow .35s ease,
+        background .35s ease;
+    }
+
+    .phase-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, .3), transparent);
+      opacity: .55;
+      transition: opacity .35s ease;
+    }
+
+    .phase-card:hover,
+    .phase-card:focus-visible,
+    .phase-card.is-open {
+      border-color: rgba(212, 175, 55, .42);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 69, 0, .12), transparent 60%),
+        linear-gradient(170deg, rgba(28, 10, 7, .86), rgba(9, 3, 2, .9));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 223, .05),
+        0 18px 38px rgba(0, 0, 0, .3);
+      transform: translateY(-3px);
+    }
+
+    .phase-card:hover::before,
+    .phase-card.is-open::before { opacity: 1; }
+
+    .phase-day {
+      color: rgba(212, 175, 55, .4);
+      font-family: var(--display);
+      font-size: clamp(2.1rem, 3vw, 2.7rem);
+      font-weight: 400;
+      letter-spacing: .04em;
+      line-height: .85;
+    }
+
+    .phase-card.is-open .phase-day,
+    .phase-card:hover .phase-day { color: rgba(240, 213, 140, .68); }
+
+    .phase-name {
+      margin-top: 7px;
+      color: rgba(250, 239, 216, .88);
+      font-family: var(--serif);
+      font-size: clamp(.62rem, .8vw, .72rem);
+      font-weight: 600;
+      letter-spacing: .1em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .phase-desc {
+      margin-top: 9px;
+      color: rgba(196, 179, 156, .56);
+      font-family: var(--mono);
+      font-size: clamp(.66rem, .76vw, .74rem);
+      font-weight: 300;
+      line-height: 1.55;
+    }
+
+    .phase-detail {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .38s cubic-bezier(.2, .7, .2, 1), opacity .3s ease;
+      opacity: 0;
+    }
+
+    .phase-detail > span {
+      overflow: hidden;
+      color: rgba(240, 213, 140, .72);
+      font-family: var(--prose);
+      font-size: .92rem;
+      font-style: italic;
+      line-height: 1.45;
+    }
+
+    .phase-card.is-open .phase-detail {
+      grid-template-rows: 1fr;
+      margin-top: 10px;
+      opacity: 1;
+    }
+
+    .phase-meter {
+      display: flex;
+      gap: 4px;
+      margin-top: auto;
+      padding-top: 18px;
+    }
+
+    .phase-meter i {
+      display: block;
+      width: clamp(12px, 1.4vw, 19px);
+      height: 3px;
+      background: rgba(212, 175, 55, .12);
+      transition: background .3s ease, box-shadow .3s ease;
+    }
+
+    .phase-meter i.is-on {
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+      box-shadow: 0 0 9px rgba(255, 69, 0, .25);
+    }
+
+    .phase-plus {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      color: rgba(212, 175, 55, .4);
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1;
+      transition: transform .35s ease, color .35s ease;
+    }
+
+    .phase-card:hover .phase-plus { color: rgba(240, 213, 140, .8); }
+    .phase-card.is-open .phase-plus { transform: rotate(45deg); }
+
+    /* ---------- REGLAS ---------- */
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(10px, 1.4vw, 16px);
+    }
+
+    .rule-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(20px, 2.4vw, 30px) clamp(18px, 2vw, 24px);
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, .13);
+      border-radius: 2px;
+      background:
+        linear-gradient(165deg, rgba(21, 9, 6, .72), rgba(7, 2, 2, .82));
+      box-shadow: inset 0 1px 0 rgba(255, 246, 223, .028);
+      transition: border-color .35s ease, transform .35s ease, background .35s ease;
+    }
+
+    .rule-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 69, 0, .28), transparent);
+      opacity: 0;
+      transition: opacity .35s ease;
+    }
+
+    .rule-card:hover {
+      border-color: rgba(212, 175, 55, .32);
+      background: linear-gradient(165deg, rgba(30, 11, 7, .82), rgba(9, 3, 2, .88));
+      transform: translateY(-3px);
+    }
+
+    .rule-card:hover::after { opacity: 1; }
+
+    .rule-icon {
+      width: clamp(34px, 3.2vw, 42px);
+      height: clamp(34px, 3.2vw, 42px);
+      margin-bottom: clamp(16px, 2.4vh, 22px);
+      color: var(--gold);
+      filter: drop-shadow(0 0 12px rgba(212, 175, 55, .18));
+    }
+
+    .rule-num {
+      position: absolute;
+      top: clamp(18px, 2vw, 24px);
+      right: clamp(16px, 1.8vw, 22px);
+      color: rgba(212, 175, 55, .3);
+      font-family: var(--display);
+      font-size: .82rem;
+      letter-spacing: .14em;
+    }
+
+    .rule-card h3 {
+      margin: 0;
+      color: rgba(250, 239, 216, .9);
+      font-family: var(--serif);
+      font-size: clamp(.66rem, .82vw, .78rem);
+      font-weight: 600;
+      letter-spacing: .11em;
+      line-height: 1.45;
+      text-transform: uppercase;
+    }
+
+    .rule-card p {
+      margin: 9px 0 0;
+      color: rgba(196, 179, 156, .52);
+      font-family: var(--mono);
+      font-size: clamp(.68rem, .78vw, .76rem);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ---------- MIEMBROS ---------- */
+
+    .members-note {
+      max-width: 760px;
+      margin: -6px 0 clamp(18px, 2.6vh, 26px);
+      color: rgba(197, 178, 152, .44);
+      font-family: var(--prose);
+      font-size: clamp(.9rem, 1.05vw, 1rem);
+      font-style: italic;
+      line-height: 1.55;
+    }
+
+    .members-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px clamp(12px, 1.6vw, 20px);
+      margin-bottom: clamp(14px, 2vh, 20px);
+      padding: clamp(11px, 1.4vw, 15px);
+      border: 1px solid rgba(212, 175, 55, .16);
+      border-radius: 2px;
+      background: linear-gradient(180deg, rgba(18, 7, 5, .66), rgba(7, 2, 2, .72));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .member-search {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 430px;
+    }
+
+    .member-search svg {
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      width: 15px;
+      height: 15px;
+      transform: translateY(-50%);
+      color: rgba(212, 175, 55, .45);
+      pointer-events: none;
+    }
+
+    .member-search input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px 0 40px;
+      border: 1px solid rgba(212, 175, 55, .16);
+      border-radius: 2px;
+      background: rgba(3, 1, 1, .42);
+      color: var(--cream);
+      font-family: var(--mono);
+      font-size: .78rem;
+      font-weight: 400;
+      letter-spacing: .03em;
+      transition: border-color .3s ease, box-shadow .3s ease, background .3s ease;
+    }
+
+    .member-search input::placeholder {
+      color: rgba(197, 178, 152, .35);
+      letter-spacing: .05em;
+    }
+
+    .member-search input:focus {
+      outline: none;
+      border-color: rgba(212, 175, 55, .5);
+      background: rgba(8, 3, 2, .6);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, .08);
+    }
+
+    .member-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .filter-btn {
+      padding: 10px 12px;
+      border: 1px solid rgba(212, 175, 55, .16);
+      border-radius: 2px;
+      background: rgba(8, 3, 2, .3);
+      color: rgba(205, 188, 162, .55);
+      font-family: var(--mono);
+      font-size: clamp(.5rem, .6vw, .58rem);
+      font-weight: 500;
+      letter-spacing: .11em;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--gold-soft);
+      border-color: rgba(212, 175, 55, .38);
+    }
+
+    .filter-btn.is-active {
+      border-color: rgba(246, 227, 164, .7);
+      background: linear-gradient(180deg, #f6e3a4, #d4af37 62%, #b08c1f);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 0 18px rgba(212, 175, 55, .12);
+      color: #1a0b02;
+    }
+
+    .members-status-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 16px;
+      margin-bottom: 12px;
+      color: rgba(197, 178, 152, .4);
+      font-family: var(--mono);
+      font-size: clamp(.44rem, .56vw, .52rem);
+      font-weight: 500;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .members-status-line strong {
+      color: rgba(240, 213, 140, .66);
+      font-weight: 500;
+    }
+
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(9px, 1.25vw, 16px);
+    }
+
+    .member-card {
+      --rx: 0deg;
+      --ry: 0deg;
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 318px;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, .15);
+      border-radius: 2px;
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(139, 0, 0, .16), transparent 58%),
+        linear-gradient(175deg, rgba(22, 9, 6, .8), rgba(7, 2, 2, .9));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 223, .03),
+        0 12px 28px rgba(0, 0, 0, .22);
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transform:
+        perspective(900px)
+        rotateX(var(--rx))
+        rotateY(var(--ry));
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition:
+        transform .2s ease-out,
+        border-color .3s ease,
+        box-shadow .3s ease;
+    }
+
+    .member-card:hover {
+      border-color: rgba(212, 175, 55, .46);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 223, .05),
+        inset 0 0 46px rgba(139, 0, 0, .12),
+        0 22px 44px rgba(0, 0, 0, .42),
+        0 0 32px rgba(255, 69, 0, .06);
+    }
+
+    .member-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(240, 213, 140, .42), transparent);
+      opacity: .55;
+    }
+
+    .member-glare {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 205, 130, .16), transparent 44%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s ease;
+    }
+
+    .member-card:hover .member-glare { opacity: 1; }
+
+    .member-top {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 11px 11px 0;
+      transform: translateZ(18px);
+    }
+
+    .member-number {
+      color: rgba(240, 213, 140, .55);
+      font-family: var(--display);
+      font-size: 1.05rem;
+      letter-spacing: .12em;
+      line-height: 1;
+    }
+
+    .state-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 6px;
+      border: 1px solid;
+      border-radius: 1px;
+      font-family: var(--mono);
+      font-size: clamp(.4rem, .47vw, .45rem);
+      font-weight: 600;
+      letter-spacing: .12em;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .state-chip--alive {
+      border-color: rgba(76, 242, 154, .34);
+      background: rgba(16, 72, 45, .26);
+      color: #6ff7b0;
+    }
+
+    .state-chip--alive i {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 7px var(--emerald);
+      animation: statusPulse 2.1s ease-in-out infinite;
+    }
+
+    .state-chip--unrevealed {
+      border-color: rgba(255, 69, 0, .2);
+      background: rgba(58, 12, 5, .24);
+      color: rgba(255, 170, 128, .5);
+    }
+
+    .member-skin {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex: 1;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 138px;
+      padding: 2px 6px 0;
+      transform: translateZ(26px);
+    }
+
+    .member-skin::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 4px;
+      width: 76%;
+      height: 22%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 69, 0, .18), transparent 65%);
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .member-skin::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 34px;
+      background: linear-gradient(180deg, transparent, rgba(9, 3, 2, .86));
+      pointer-events: none;
+    }
+
+    .member-skin img {
+      position: relative;
+      z-index: 1;
+      width: auto;
+      height: clamp(118px, 14vw, 170px);
+      object-fit: contain;
+      filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .5));
+      transition: transform .35s cubic-bezier(.2, .7, .2, 1), filter .35s ease;
+    }
+
+    .member-card:hover .member-skin img {
+      transform: translateY(-4px) scale(1.03);
+      filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .55)) drop-shadow(0 0 14px rgba(255, 69, 0, .1));
+    }
+
+    .skin-missing img { display: none; }
+
+    .skin-missing::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      z-index: 1;
+      width: 74px;
+      height: 128px;
+      transform: translateX(-50%);
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 128'%3E%3Cg fill='%23d4af37' opacity='.28'%3E%3Crect x='20' y='8' width='24' height='24' rx='2'/%3E%3Crect x='14' y='36' width='36' height='44' rx='3'/%3E%3Crect x='16' y='84' width='12' height='36'/%3E%3Crect x='36' y='84' width='12' height='36'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+      filter: blur(.2px);
+    }
+
+    .member-body {
+      position: relative;
+      z-index: 3;
+      padding: 9px 12px 12px;
+      border-top: 1px solid rgba(212, 175, 55, .08);
+      background: linear-gradient(180deg, rgba(8, 3, 2, .2), rgba(5, 2, 2, .6));
+      transform: translateZ(20px);
+    }
+
+    .member-name {
+      display: block;
+      overflow: hidden;
+      color: rgba(255, 245, 224, .94);
+      font-family: var(--display);
+      font-size: clamp(1.02rem, 1.4vw, 1.34rem);
+      font-weight: 400;
+      letter-spacing: .04em;
+      line-height: 1;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .member-quote {
+      display: -webkit-box;
+      overflow: hidden;
+      min-height: 2.6em;
+      margin-top: 5px;
+      color: rgba(207, 189, 163, .56);
+      font-family: var(--prose);
+      font-size: clamp(.72rem, .82vw, .82rem);
+      font-style: italic;
+      line-height: 1.32;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    .member-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .confirm-tag {
+      padding: 3px 5px;
+      background: linear-gradient(180deg, #f6e3a4, #c9a227);
+      color: #1c0a02;
+      font-family: var(--serif);
+      font-size: clamp(.36rem, .42vw, .4rem);
+      font-weight: 700;
+      letter-spacing: .14em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .view-hint {
+      margin-left: auto;
+      color: rgba(212, 175, 55, .4);
+      font-family: var(--mono);
+      font-size: clamp(.36rem, .44vw, .42rem);
+      font-weight: 500;
+      letter-spacing: .13em;
+      line-height: 1;
+      white-space: nowrap;
+      transition: color .3s ease;
+    }
+
+    .member-card:hover .view-hint { color: rgba(240, 213, 140, .8); }
+
+    .members-empty {
+      padding: 54px 20px;
+      border: 1px dashed rgba(212, 175, 55, .18);
+      border-radius: 2px;
+      color: rgba(197, 178, 152, .5);
+      font-family: var(--prose);
+      font-size: 1.06rem;
+      font-style: italic;
+      text-align: center;
+    }
+
+    /* ---------- Modal de jugador ---------- */
+
+    .member-modal {
+      width: min(880px, 92vw);
+      max-width: none;
+      max-height: min(88svh, 760px);
+      margin: auto;
+      padding: 0;
+      overflow: auto;
+      border: 0;
+      border-radius: 2px;
+      background: transparent;
+      color: var(--cream);
+      overscroll-behavior: contain;
+    }
+
+    .member-modal[open] { animation: modalIn .32s cubic-bezier(.2, .75, .2, 1); }
+
+    .member-modal::backdrop {
+      background: rgba(2, 0, 0, .8);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
+    }
+
+    .modal-frame {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(240px, .72fr) 1.28fr;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, .4);
+      background:
+        radial-gradient(ellipse at 12% 20%, rgba(139, 0, 0, .24), transparent 55%),
+        linear-gradient(135deg, #170805, #070202 62%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 223, .06),
+        0 0 90px rgba(139, 0, 0, .28);
+    }
+
+    .modal-frame::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(246, 227, 164, .65), transparent);
+    }
+
+    .modal-skin-side {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+      padding: 28px;
+      border-right: 1px solid rgba(212, 175, 55, .12);
+      background:
+        radial-gradient(ellipse at 50% 58%, rgba(255, 69, 0, .16), transparent 58%),
+        linear-gradient(180deg, rgba(139, 0, 0, .14), transparent 70%);
+      overflow: hidden;
+    }
+
+    .modal-skin-side::after {
+      content: "";
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      width: 62%;
+      height: 18px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 69, 0, .22), transparent 70%);
+      filter: blur(9px);
+    }
+
+    .modal-skin-side img {
+      position: relative;
+      z-index: 1;
+      width: auto;
+      height: min(360px, 48svh);
+      object-fit: contain;
+      filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .55));
+    }
+
+    .modal-skin-side.skin-missing::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 150px;
+      height: 260px;
+      transform: translate(-50%, -50%);
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 128'%3E%3Cg fill='%23d4af37' opacity='.22'%3E%3Crect x='20' y='8' width='24' height='24' rx='2'/%3E%3Crect x='14' y='36' width='36' height='44' rx='3'/%3E%3Crect x='16' y='84' width='12' height='36'/%3E%3Crect x='36' y='84' width='12' height='36'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .modal-info {
+      padding: clamp(24px, 3.6vw, 44px);
+      max-height: min(88svh, 760px);
+      overflow-y: auto;
+    }
+
+    .modal-kicker {
+      display: block;
+      color: rgba(212, 175, 55, .62);
+      font-family: var(--serif);
+      font-size: .5rem;
+      font-weight: 600;
+      letter-spacing: .28em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .modal-name {
+      margin: 8px 0 0;
+      overflow-wrap: anywhere;
+      background: linear-gradient(180deg, #fff8e8, #f0d58c 55%, #d4af37);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-family: var(--display);
+      font-size: clamp(2.3rem, 4.2vw, 3.7rem);
+      font-weight: 400;
+      letter-spacing: .035em;
+      line-height: .92;
+    }
+
+    .modal-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .modal-quote {
+      margin: clamp(16px, 2.4vh, 24px) 0 0;
+      padding: 0 0 0 15px;
+      border-left: 2px solid rgba(212, 175, 55, .45);
+      color: rgba(226, 210, 186, .8);
+      font-family: var(--prose);
+      font-size: clamp(1rem, 1.3vw, 1.16rem);
+      font-style: italic;
+      line-height: 1.55;
+    }
+
+    .modal-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      margin: clamp(20px, 3vh, 30px) 0 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(212, 175, 55, .14);
+    }
+
+    .modal-stats > div {
+      padding-right: 10px;
+      border-right: 1px solid rgba(212, 175, 55, .09);
+    }
+
+    .modal-stats > div:last-child { border-right: 0; }
+
+    .modal-stats dt {
+      color: rgba(197, 178, 152, .4);
+      font-family: var(--mono);
+      font-size: .46rem;
+      font-weight: 500;
+      letter-spacing: .16em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .modal-stats dd {
+      margin: 5px 0 0;
+      color: rgba(240, 213, 140, .85);
+      font-family: var(--mono);
+      font-size: clamp(.68rem, .8vw, .78rem);
+      font-weight: 500;
+      letter-spacing: .03em;
+      line-height: 1.35;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(212, 175, 55, .24);
+      border-radius: 50%;
+      background: rgba(8, 3, 2, .72);
+      color: rgba(240, 213, 140, .75);
+      font-family: var(--mono);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      transition: color .25s ease, border-color .25s ease, background .25s ease, transform .25s ease;
+    }
+
+    .modal-close:hover {
+      border-color: rgba(212, 175, 55, .55);
+      background: rgba(30, 9, 4, .85);
+      color: var(--gold-soft);
+      transform: rotate(90deg);
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    /* ---------- SPONSORS ---------- */
+
+    .sponsor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(11px, 1.5vw, 18px);
+    }
+
+    .sponsor-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(14px, 1.8vw, 22px);
+      padding: clamp(18px, 2.2vw, 26px);
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, .14);
+      border-radius: 2px;
+      background:
+        linear-gradient(155deg, rgba(24, 10, 7, .58), rgba(6, 2, 2, .78));
+      backdrop-filter: blur(16px) saturate(115%);
+      -webkit-backdrop-filter: blur(16px) saturate(115%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 223, .035),
+        0 16px 38px rgba(0, 0, 0, .18);
+      transition:
+        border-color .35s ease,
+        transform .35s ease,
+        box-shadow .35s ease,
+        background .35s ease;
+    }
+
+    .sponsor-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(var(--brand-rgb), .55), transparent);
+      opacity: 0;
+      transition: opacity .35s ease;
+    }
+
+    .sponsor-card:hover {
+      border-color: rgba(var(--brand-rgb), .48);
+      background:
+        linear-gradient(155deg, rgba(31, 13, 9, .72), rgba(7, 2, 2, .84));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 246, 223, .05),
+        inset 0 0 48px rgba(var(--brand-rgb), .04),
+        0 22px 44px rgba(0, 0, 0, .3);
+      transform: translateY(-3px);
+    }
+
+    .sponsor-card:hover::after { opacity: 1; }
+
+    .sponsor-index {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      color: rgba(212, 175, 55, .26);
+      font-family: var(--display);
+      font-size: .82rem;
+      letter-spacing: .12em;
+      line-height: 1;
+    }
+
+    .sponsor-logo-box {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      width: clamp(76px, 7vw, 96px);
+      min-height: 54px;
+      padding-right: clamp(10px, 1.2vw, 16px);
+      border-right: 1px solid rgba(212, 175, 55, .1);
+      color: rgba(235, 220, 190, .7);
+    }
+
+    .sponsor-logo {
+      width: 100%;
+      height: auto;
+      max-height: 38px;
+      overflow: visible;
+      transition: color .38s ease, filter .38s ease, transform .38s ease;
+    }
+
+    .sponsor-logo text { fill: currentColor; }
+    .sponsor-logo [fill="currentColor"] { fill: currentColor; }
+    .sponsor-logo [stroke="currentColor"] { stroke: currentColor; }
+
+    .sponsor-card:hover .sponsor-logo {
+      color: var(--brand);
+      filter: drop-shadow(0 0 9px rgba(var(--brand-rgb), .4));
+      transform: scale(1.04);
+    }
+
+    .sponsor-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .sponsor-content h3 {
+      margin: 0;
+      padding-right: 26px;
+      color: rgba(250, 239, 216, .9);
+      font-family: var(--serif);
+      font-size: clamp(.8rem, 1vw, .94rem);
+      font-weight: 600;
+      letter-spacing: .08em;
+      line-height: 1.35;
+    }
+
+    .sponsor-aporte {
+      flex: 1;
+      margin: 7px 0 0;
+      color: rgba(196, 179, 156, .55);
+      font-family: var(--mono);
+      font-size: clamp(.68rem, .76vw, .75rem);
+      font-weight: 300;
+      line-height: 1.55;
+    }
+
+    .sponsor-aporte span {
+      display: block;
+      margin-bottom: 3px;
+      color: rgba(var(--brand-rgb), .6);
+      font-family: var(--serif);
+      font-size: .44rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .sponsor-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      margin-top: 12px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(212, 175, 55, .1);
+      color: rgba(240, 213, 140, .62);
+      font-family: var(--mono);
+      font-size: .52rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      line-height: 1;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .3s ease, gap .3s ease;
+    }
+
+    .sponsor-link span {
+      font-size: .68rem;
+      transition: transform .3s ease;
+    }
+
+    .sponsor-link:hover { color: var(--gold-soft); }
+    .sponsor-link:hover span { transform: translate(2px, -2px); }
+
+    /* ---------- Footer ---------- */
+
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      padding: clamp(34px, 5vh, 54px) clamp(18px, 4vw, 52px) clamp(26px, 4vh, 38px);
+      border-top: 1px solid rgba(212, 175, 55, .12);
+      background: linear-gradient(180deg, rgba(7, 2, 2, .3), rgba(2, 1, 1, .55));
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px 28px;
+      width: min(var(--shell), 100%);
+      margin: 0 auto;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-soft);
+      text-decoration: none;
+    }
+
+    .footer-brand .brand-emblem {
+      width: 28px;
+      height: 28px;
+    }
+
+    .footer-brand strong {
+      color: rgba(255, 244, 223, .85);
+      font-family: var(--serif);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .17em;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+    }
+
+    .footer-nav a,
+    .footer-discord {
+      color: rgba(205, 188, 162, .44);
+      font-family: var(--mono);
+      font-size: .48rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      line-height: 1.6;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .3s ease;
+    }
+
+    .footer-nav a:hover { color: var(--gold-soft); }
+
+    .footer-discord {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border: 1px solid rgba(212, 175, 55, .18);
+      border-radius: 2px;
+      color: rgba(240, 213, 140, .66);
+      transition: border-color .3s ease, color .3s ease;
+    }
+
+    .footer-discord:hover {
+      border-color: rgba(212, 175, 55, .45);
+      color: var(--gold-soft);
+    }
+
+    .footer-discord svg { width: 13px; height: 13px; }
+
+    .footer-legal {
+      width: 100%;
+      margin: clamp(8px, 1.6vh, 14px) 0 0;
+      padding-top: 16px;
+      border-top: 1px solid rgba(212, 175, 55, .08);
+      color: rgba(197, 178, 152, .27);
+      font-family: var(--serif);
+      font-size: clamp(.4rem, .5vw, .47rem);
+      font-weight: 500;
+      letter-spacing: .14em;
+      line-height: 1.7;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* ---------- Toast ---------- */
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      z-index: 90;
+      width: min(92vw, 470px);
+      padding: 13px 18px;
+      border: 1px solid rgba(212, 175, 55, .42);
+      border-radius: 2px;
+      background: linear-gradient(180deg, rgba(27, 9, 5, .97), rgba(11, 3, 2, .98));
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .55), 0 0 30px rgba(139, 0, 0, .18);
+      color: rgba(255, 243, 222, .88);
+      font-family: var(--mono);
+      font-size: .64rem;
+      letter-spacing: .05em;
+      line-height: 1.5;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 14px);
+      transition: opacity .35s ease, transform .35s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ---------- Reveal / motion ---------- */
+
+    .reveal-pending {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity .8s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms),
+        transform .8s cubic-bezier(.2, .7, .2, 1) var(--reveal-delay, 0ms);
+    }
+
+    .reveal-pending.is-revealed {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ---------- Keyframes ---------- */
+
+    @keyframes ambientBreathe {
+      0%, 100% { opacity: .55; transform: scale(1); }
+      50% { opacity: .95; transform: scale(1.08); }
+    }
+
+    @keyframes revealDown {
+      from { opacity: 0; transform: translateY(-13px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes titleArrive {
+      from { opacity: 0; transform: scale(.965) translateY(12px); letter-spacing: .12em; }
+      to { opacity: 1; transform: scale(1) translateY(0); letter-spacing: .045em; }
+    }
+
+    @keyframes magmaShift {
+      0%, 100% { background-position: 50% 0%; }
+      50% { background-position: 50% 72%; }
+    }
+
+    @keyframes colonBlink {
+      0%, 46% { opacity: .85; }
+      50%, 96% { opacity: .22; }
+      100% { opacity: .85; }
+    }
+
+    @keyframes gatePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.012); opacity: .88; }
+    }
+
+    @keyframes liveWash {
+      0%, 100% { opacity: .85; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes gateFlash {
+      0%, 100% { opacity: .18; }
+      50% { opacity: .62; }
+    }
+
+    @keyframes equalizer {
+      0% { height: 4px; }
+      100% { height: 12px; }
+    }
+
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .45; }
+    }
+
+    @keyframes scrollLine {
+      0% { transform: scaleY(.25); opacity: .25; transform-origin: top; }
+      55% { transform: scaleY(1); opacity: 1; transform-origin: top; }
+      100% { transform: scaleY(1); opacity: 0; transform-origin: top; }
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ---------- Responsive ---------- */
+
+    @media (max-width: 1240px) {
+      .member-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 1080px) {
+      .lore-grid { grid-template-columns: 1fr; }
+      .fallen-wall { position: static; }
+      .phase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .phase-card { min-height: 220px; }
+      .rules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .member-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 980px) {
+      .site-header-inner {
+        flex-wrap: wrap;
+        gap: 0 14px;
+        min-height: 0;
+        padding-bottom: 0;
+      }
+
+      .brand { order: 1; padding-block: 11px; }
+      .header-actions { order: 2; padding-block: 11px; }
+
+      .site-nav {
+        order: 3;
+        flex: 0 0 100%;
+        justify-content: flex-start;
+        gap: 2px;
+        margin: 0;
+        padding: 0 0 7px;
+        overflow-x: auto;
+        border-top: 1px solid rgba(212, 175, 55, .08);
+        scrollbar-width: none;
+      }
+
+      .site-nav::-webkit-scrollbar { display: none; }
+
+      .site-nav a {
+        padding: 8px 10px;
+        font-size: .55rem;
+        letter-spacing: .13em;
+      }
+
+      .site-nav a::after { bottom: 4px; }
+
+      .official-chip { display: none; }
+      .sound-copy { display: none; }
+      .sound-toggle { width: 36px; justify-content: center; padding: 0; }
+
+      .nav-discord .long-label { display: none; }
+      .nav-discord .short-label { display: inline; }
+    }
+
+    @media (max-width: 900px) {
+      .sponsor-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .hero { padding-inline: 14px; }
+      .eyebrow { gap: .25rem .4rem; padding: .5rem .8rem; font-size: clamp(.42rem, 1.7vw, .5rem); letter-spacing: .14em; }
+      .title { font-size: clamp(3.4rem, 14.5vw, 5.2rem); }
+      .edition { gap: 7px; font-size: clamp(.44rem, 1.6vw, .53rem); letter-spacing: .32em; text-indent: .32em; }
+      .subtitle { max-width: 340px; font-size: .9rem; }
+      .countdown { margin-top: 14px; }
+      .clock-shell { padding: 9px 0 10px; }
+      .time-label { font-size: clamp(.3rem, 1.25vw, .4rem); letter-spacing: .12em; text-indent: .12em; }
+      .time-separator { margin-top: calc(var(--timer-size) * .055); font-size: calc(var(--timer-size) * .4); }
+      .countdown-meta { flex-direction: column; gap: 5px; margin-top: 8px; padding-top: 8px; font-size: clamp(.38rem, 1.35vw, .47rem); letter-spacing: .11em; text-align: center; }
+      .target-line { white-space: normal; text-align: center; }
+      .hero-actions { gap: 8px; margin-top: 15px; }
+      .discord-btn { width: min(350px, 92vw); min-height: 54px; padding: 8px 18px 8px 15px; justify-content: flex-start; }
+      .discord-icon { width: 21px; height: 21px; }
+      .discord-copy small { font-size: 5.1px; }
+      .discord-copy strong { font-size: clamp(.58rem, 2.2vw, .68rem); }
+      .ghost-btn { min-height: 46px; padding: 7px 16px; font-size: .5rem; }
+      .cta-note { font-size: .42rem; letter-spacing: .12em; }
+      .scroll-cue { margin-top: 18px; font-size: .4rem; }
+      .scroll-cue::after { height: 26px; }
+
+      .data-band-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .data-item { padding-block: 14px; }
+      .data-item + .data-item::before { display: none; }
+      .data-item:nth-child(even)::before {
+        content: "";
+        display: block;
+        position: absolute;
+        top: 22%;
+        bottom: 22%;
+        left: 0;
+        width: 1px;
+        background: linear-gradient(180deg, transparent, rgba(212, 175, 55, .18), transparent);
+      }
+      .data-item:nth-child(n+3) { border-top: 1px solid rgba(212, 175, 55, .1); }
+
+      .section { padding: 64px 16px; }
+      .section-ghost { font-size: clamp(5rem, 30vw, 9rem); }
+      .section-title { font-size: clamp(2.5rem, 11vw, 3.6rem); }
+      .section-lead { font-size: .98rem; }
+      .lore-panel { padding: 26px 20px 24px; }
+      .rune-corner { width: 22px; height: 22px; }
+      .rune-corner--tl, .rune-corner--tr { top: 9px; }
+      .rune-corner--bl, .rune-corner--br { bottom: 9px; }
+      .rune-corner--tl, .rune-corner--bl { left: 9px; }
+      .rune-corner--tr, .rune-corner--br { right: 9px; }
+      .lore-text { font-size: 1.02rem; line-height: 1.72; }
+      .lore-text .drop-cap::first-letter { font-size: 2.7em; }
+      .lore-seal { letter-spacing: .16em; font-size: .42rem; }
+
+      .fallen-wall { padding: 20px 16px; }
+      .phase-head { margin-top: 34px; padding-top: 24px; }
+      .phase-grid { grid-template-columns: 1fr; }
+      .phase-card { min-height: 0; }
+      .phase-desc { max-width: 52ch; }
+
+      .rules-grid { grid-template-columns: 1fr; }
+      .rule-card { padding: 20px 18px; }
+      .rule-icon { margin-bottom: 14px; }
+
+      .members-toolbar { gap: 9px; padding: 10px; }
+      .member-search { flex: 1 1 100%; max-width: none; }
+      .member-filters {
+        flex: 1 1 100%;
+        flex-wrap: nowrap;
+        gap: 5px;
+        margin-left: 0;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+      .member-filters::-webkit-scrollbar { display: none; }
+      .filter-btn { flex: 0 0 auto; font-size: .46rem; padding: 9px 9px; }
+      .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .member-card { min-height: 274px; }
+      .member-skin { min-height: 112px; }
+      .member-skin img { height: clamp(108px, 26vw, 140px); }
+      .member-name { font-size: clamp(.94rem, 3.4vw, 1.1rem); }
+      .member-quote { font-size: .7rem; min-height: 2.8em; }
+      .member-top { padding: 9px 9px 0; }
+      .member-body { padding: 8px 10px 10px; }
+      .state-chip { font-size: .36rem; padding: 3px 5px; }
+      .confirm-tag { font-size: .34rem; letter-spacing: .1em; }
+      .view-hint { font-size: .34rem; letter-spacing: .1em; }
+
+      .member-modal { width: min(94vw, 560px); max-height: 90svh; }
+      .modal-frame { grid-template-columns: 1fr; }
+      .modal-skin-side {
+        min-height: 190px;
+        max-height: 230px;
+        padding: 16px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(212, 175, 55, .12);
+      }
+      .modal-skin-side img { height: min(200px, 24svh); }
+      .modal-info { padding: 22px 20px 26px; max-height: none; }
+      .modal-name { font-size: clamp(2.1rem, 9vw, 2.9rem); }
+      .modal-stats > div { padding-right: 7px; }
+      .modal-stats dd { font-size: .62rem; }
+
+      .sponsor-card { padding: 16px; gap: 13px; }
+      .sponsor-logo-box { width: 68px; padding-right: 10px; }
+      .sponsor-logo { max-height: 31px; }
+      .sponsor-content h3 { padding-right: 22px; font-size: .78rem; }
+      .sponsor-aporte { font-size: .66rem; }
+      .sponsor-link { font-size: .48rem; }
+
+      .footer-inner { justify-content: center; text-align: center; }
+      .footer-nav { justify-content: center; }
+    }
+
+    @media (max-width: 380px) {
+      :root { --timer-size: clamp(1.62rem, 8vw, 2.05rem); }
+      .brand-kicker { display: none; }
+      .brand-name { font-size: 10px; letter-spacing: .13em; }
+      .brand-emblem { width: 28px; height: 28px; }
+      .nav-discord { padding: 0 11px; font-size: 7px; }
+      .site-nav a { padding: 7px; font-size: .46rem; letter-spacing: .1em; }
+      .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .member-card { min-height: 248px; }
+      .member-top { padding: 8px 8px 0; }
+      .member-number { font-size: .92rem; letter-spacing: .08em; }
+      .state-chip { padding: 3px 4px; font-size: .32rem; letter-spacing: .08em; }
+      .state-chip--alive i { width: 3px; height: 3px; }
+      .member-skin { min-height: 92px; }
+      .member-skin img { height: 114px; }
+      .member-body { padding: 7px 8px 9px; }
+      .member-name { font-size: .9rem; letter-spacing: .02em; }
+      .member-quote { min-height: 2.56em; font-size: .64rem; line-height: 1.28; }
+      .member-foot { margin-top: 7px; }
+      .confirm-tag { font-size: .3rem; letter-spacing: .08em; }
+      .view-hint { display: none; }
+    }
+
+    @media (max-width: 700px) and (max-height: 700px) {
+      .hero { padding-top: 16px; padding-bottom: 16px; }
+      .subtitle { display: none; }
+      .scroll-cue { display: none; }
+      .hero-actions { margin-top: 12px; }
+      .cta-note { display: none; }
+    }
+
+    @media (orientation: landscape) and (max-height: 540px) {
+      .site-header-inner { flex-wrap: nowrap; }
+      .site-nav {
+        order: 2;
+        flex: 1 1 auto;
+        border-top: 0;
+        padding-bottom: 0;
+        overflow-x: auto;
+      }
+      .header-actions { order: 3; }
+      .brand { padding-block: 8px; }
+      .header-actions { padding-block: 8px; }
+      .hero { min-height: 0; padding-block: 20px; }
+      .eyebrow { display: none; }
+      .title { font-size: clamp(2.5rem, 8vw, 3.4rem); }
+      .edition { display: none; }
+      .subtitle { display: none; }
+      .countdown { margin-top: 6px; }
+      .clock-shell { padding-block: 6px; }
+      .countdown-meta { display: none; }
+      .hero-actions { margin-top: 8px; }
+      .scroll-cue { display: none; }
+      .data-band { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *,
+      *::before,
+      *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+      }
+      .scene-art { transition: none; }
+      .time-separator { opacity: .7; }
+      .reveal-pending { opacity: 1; transform: none; }
+    }
+
+    @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+      .title { color: #e7b75b; background: none; }
+      .time-value { color: #ffac5c; background: none; }
+      .section-title { color: #e7c477; background: none; }
+      .modal-name { color: #f0d58c; background: none; }
+      .event-live h2 { color: #ffd9a1; background: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cinematic-bg" aria-hidden="true">
+    <div class="scene-art" id="sceneArt"></div>
+    <div class="scene-overlay"></div>
+    <div class="scene-glow scene-glow--top"></div>
+    <div class="scene-glow scene-glow--bottom"></div>
+    <div class="scene-vignette"></div>
+    <div class="scene-grain"></div>
+  </div>
+
+  <canvas id="emberCanvas" aria-hidden="true"></canvas>
+  <div class="live-flash" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="site-header-inner">
+      <a class="brand" href="#inicio" aria-label="PERMADEATH — volver al inicio">
+        <svg class="brand-emblem" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3 45 24 24 45 3 24Z" stroke="currentColor" stroke-width="1.2" opacity=".82"/>
+          <path d="M24 8.5 39.5 24 24 39.5 8.5 24Z" stroke="currentColor" stroke-width=".55" opacity=".42"/>
+          <path d="M15 33 33 15M15.4 15h5.2l-5.2 5.2V15ZM27.4 33h5.2v-5.2L27.4 33Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 18.2 29.8 24 24 29.8 18.2 24Z" fill="currentColor" opacity=".8"/>
+        </svg>
+        <span class="brand-copy">
+          <span class="brand-kicker">MINECRAFT HARDCORE · 2027</span>
+          <span class="brand-name">PERMADEATH</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+        <a href="#contador">Contador</a>
+        <a href="#lore">Lore</a>
+        <a href="#reglas">Reglas</a>
+        <a href="#miembros">Miembros</a>
+        <a href="#sponsors">Sponsors</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          class="nav-discord"
+          href="#DISCORD_INVITE"
+          data-discord
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Unirse al Discord oficial de PERMADEATH">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.011c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.419 0 1.334-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.419 0 1.334-.946 2.419-2.157 2.419Z"/>
+          </svg>
+          <span class="long-label">Unirse al Discord</span>
+          <span class="short-label">Discord</span>
+        </a>
+
+        <button
+          class="sound-toggle"
+          id="soundToggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Activar sonido de cuenta regresiva">
+          <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="sound-copy" id="soundState">AUDIO OFF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="heroTitle">
+      <div class="hero-inner">
+        <p class="eyebrow">
+          <span>TEMPORADA OFICIAL</span>
+          <span class="sep" aria-hidden="true">•</span>
+          <span>1 VIDA</span>
+          <span class="sep" aria-hidden="true">•</span>
+          <span>SIN SEGUNDAS OPORTUNIDADES</span>
+        </p>
+
+        <div class="title-wrap">
+          <h1 class="title" id="heroTitle">PERMADEATH</h1>
+        </div>
+
+        <p class="edition">
+          <span aria-hidden="true">—</span>
+          <span>Temporada 01 · MMXXVII</span>
+          <span aria-hidden="true">—</span>
+        </p>
+
+        <p class="subtitle">La cuenta regresiva hacia el inicio oficial ha comenzado. La Luna de Sangre ya conoce tu nombre.</p>
+
+        <section class="countdown" id="contador" aria-label="Cuenta regresiva al 15 de enero de 2027 a las 12:00 PM hora de Perú">
+          <div class="clock-shell" id="clockShell">
+            <span class="corner corner--tl" aria-hidden="true"></span>
+            <span class="corner corner--tr" aria-hidden="true"></span>
+            <span class="corner corner--bl" aria-hidden="true"></span>
+            <span class="corner corner--br" aria-hidden="true"></span>
+
+            <div class="timer" id="timer" role="timer" aria-live="off">
+              <div class="time-unit">
+                <span class="time-value" id="days">00</span>
+                <span class="time-label">DÍAS</span>
+              </div>
+              <span class="time-separator" aria-hidden="true">:</span>
+              <div class="time-unit">
+                <span class="time-value" id="hours">00</span>
+                <span class="time-label">HORAS</span>
+              </div>
+              <span class="time-separator" aria-hidden="true">:</span>
+              <div class="time-unit">
+                <span class="time-value" id="minutes">00</span>
+                <span class="time-label">MINUTOS</span>
+              </div>
+              <span class="time-separator" aria-hidden="true">:</span>
+              <div class="time-unit">
+                <span class="time-value" id="seconds">00</span>
+                <span class="time-label">SEGUNDOS</span>
+              </div>
+              <span class="time-separator" aria-hidden="true">:</span>
+              <div class="time-unit">
+                <span class="time-value" id="milliseconds">000</span>
+                <span class="time-label">MILISEGUNDOS</span>
+              </div>
+            </div>
+
+            <div class="event-live" id="eventLive" role="status" aria-live="assertive" hidden>
+              <span class="live-kicker">El momento ha llegado</span>
+              <h2>⚔️ LAS PUERTAS SE HAN ABIERTO — IP DISPONIBLE EN DISCORD ⚔️</h2>
+              <p>El hardcore comienza ahora. Una vida. Sin segundas oportunidades.</p>
+            </div>
+
+            <div class="countdown-meta" id="countdownMeta">
+              <span class="status-line" id="statusLine">SERVIDOR EN PREPARACIÓN · ACCESO BLOQUEADO</span>
+              <time class="target-line" id="targetTime" datetime="2027-01-15T12:00:00-05:00">15 ENE 2027 · 12:00 PM · UTC−5</time>
+            </div>
+          </div>
+        </section>
+
+        <div class="hero-actions">
+          <a
+            class="discord-btn"
+            id="discordCta"
+            href="#DISCORD_INVITE"
+            data-discord
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Unirse al Discord oficial de PERMADEATH">
+            <svg class="discord-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.011c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.419 0 1.334-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.419 0 1.334-.946 2.419-2.157 2.419Z"/>
+            </svg>
+            <span class="discord-copy">
+              <small>COMUNIDAD OFICIAL</small>
+              <strong>UNIRSE AL DISCORD OFICIAL</strong>
+            </span>
+            <span class="discord-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="ghost-btn" href="#lore">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3v16m0 0-6-6m6 6 6-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Conocer el purgatorio
+          </a>
+        </div>
+
+        <p class="cta-note">15.01.2027 <span>•</span> 12:00 PM <span>•</span> HORA DE PERÚ</p>
+
+        <a class="scroll-cue" href="#lore">Desciende al abismo</a>
+      </div>
+    </section>
+
+    <div class="data-band" aria-label="Datos del evento">
+      <div class="data-band-inner">
+        <div class="data-item">
+          <span class="data-value">40</span>
+          <span class="data-label">Participantes</span>
+        </div>
+        <div class="data-item">
+          <span class="data-value">01</span>
+          <span class="data-label">Vida por jugador</span>
+        </div>
+        <div class="data-item">
+          <span class="data-value">30</span>
+          <span class="data-label">Días de juicio</span>
+        </div>
+        <div class="data-item">
+          <span class="data-value">00</span>
+          <span class="data-label">Segundas oportunidades</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="lore" aria-labelledby="loreTitle">
+      <div class="section-inner">
+        <span class="section-ghost" aria-hidden="true">I</span>
+
+        <div class="section-head" data-reveal>
+          <p class="section-kicker">Capítulo I · Lore &amp; historia</p>
+          <h2 class="section-title" id="loreTitle">EL PURGATORIO</h2>
+          <p class="section-lead">Cuando la luz del sol dejó de ser una promesa, el mundo se convirtió en un altar. <strong>Nadie entra dos veces.</strong></p>
+        </div>
+
+        <div class="lore-grid">
+          <article class="lore-panel" data-reveal>
+            <svg class="rune-corner rune-corner--tl" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M2 18V2h16M2 26v12h16M38 18V2H22M38 26v12H22" stroke="currentColor" stroke-width="1"/>
+              <path d="M20 13.5 26.5 20 20 26.5 13.5 20Z" stroke="currentColor" stroke-width=".8" opacity=".7"/>
+              <circle cx="20" cy="20" r="1.4" fill="currentColor" opacity=".85"/>
+            </svg>
+            <svg class="rune-corner rune-corner--tr" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M2 18V2h16M2 26v12h16M38 18V2H22M38 26v12H22" stroke="currentColor" stroke-width="1"/>
+              <path d="M20 13.5 26.5 20 20 26.5 13.5 20Z" stroke="currentColor" stroke-width=".8" opacity=".7"/>
+              <circle cx="20" cy="20" r="1.4" fill="currentColor" opacity=".85"/>
+            </svg>
+            <svg class="rune-corner rune-corner--br" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M2 18V2h16M2 26v12h16M38 18V2H22M38 26v12H22" stroke="currentColor" stroke-width="1"/>
+              <path d="M20 13.5 26.5 20 20 26.5 13.5 20Z" stroke="currentColor" stroke-width=".8" opacity=".7"/>
+              <circle cx="20" cy="20" r="1.4" fill="currentColor" opacity=".85"/>
+            </svg>
+            <svg class="rune-corner rune-corner--bl" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M2 18V2h16M2 26v12h16M38 18V2H22M38 26v12H22" stroke="currentColor" stroke-width="1"/>
+              <path d="M20 13.5 26.5 20 20 26.5 13.5 20Z" stroke="currentColor" stroke-width=".8" opacity=".7"/>
+              <circle cx="20" cy="20" r="1.4" fill="currentColor" opacity=".85"/>
+            </svg>
+
+            <div class="lore-text">
+              <p class="drop-cap">Hubo un tiempo en que el sol gobernaba los bloques y la muerte era apenas un rumor entre aldeanos. Entonces la luna enfermó. Primero fue un halo pálido; después, una herida abierta en el cielo que teñía de carmesí cada amanecer. Los antiguos la llamaron la <span class="blood">Luna de Sangre</span>, y bajo su luz las criaturas dejaron de temer al fuego.</p>
+
+              <p>Cuando el último templo cayó, algo despertó en las profundidades del Abismo: entidades ancestrales que duermen entre la piedra y la ceniza, hambrientas de nombres. No buscan destruir el mundo. Buscan <em>cobrarlo</em>. Cada jugador que cruza la Puerta entra con una sola alma atada a su cuerpo: no hay respawn, no hay segunda página, no hay misericordia.</p>
+
+              <p>Si caes, tu historia no termina en silencio: tu nombre queda grabado para siempre en el <span class="blood">Muro de los Caídos</span>, donde la piedra recuerda lo que el tiempo intenta borrar. Los que sobrevivan treinta días verán el amanecer del último día… y descubrirán qué fue lo que realmente despertó bajo la luna.</p>
+            </div>
+
+            <p class="lore-seal">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2 22 12 12 22 2 12Z" stroke="currentColor" stroke-width="1"/>
+                <path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+              </svg>
+              Una vida · Una alma · Un nombre
+            </p>
+          </article>
+
+          <aside class="fallen-wall" data-reveal aria-label="Muro de los caídos">
+            <h3>Muro de los Caídos</h3>
+            <div class="fallen-count">
+              <strong id="fallenCount">00</strong>
+              <span>Nombres<br>grabados</span>
+            </div>
+            <ul class="fallen-plaques">
+              <li>— vacío —</li>
+              <li>— vacío —</li>
+              <li>— vacío —</li>
+              <li>— vacío —</li>
+            </ul>
+            <p class="fallen-note">Ningún alma ha caído todavía. El primer nombre se grabará cuando el servidor abra sus puertas.</p>
+          </aside>
+        </div>
+
+        <div class="phase-head">
+          <h3>Las fases del juicio</h3>
+          <p>30 días · dificultad progresiva</p>
+        </div>
+
+        <div class="phase-grid" data-reveal>
+          <button class="phase-card" type="button" aria-expanded="false">
+            <span class="phase-plus" aria-hidden="true">+</span>
+            <span class="phase-day">DÍA 01</span>
+            <span class="phase-name">Inicio del Juicio</span>
+            <span class="phase-desc">La Puerta se abre. Los mobs perciben el olor del miedo y el mundo amanece en hardcore.</span>
+            <span class="phase-detail"><span>Sin respawn, sin guía. Solo tu primer refugio y la certeza de que todo puede terminar esta noche.</span></span>
+            <span class="phase-meter" aria-label="Dificultad 1 de 5">
+              <i class="is-on"></i><i></i><i></i><i></i><i></i>
+            </span>
+          </button>
+
+          <button class="phase-card" type="button" aria-expanded="false">
+            <span class="phase-plus" aria-hidden="true">+</span>
+            <span class="phase-day">DÍA 10</span>
+            <span class="phase-name">Mutación de Mobs</span>
+            <span class="phase-desc">La luna deforma a las criaturas: más velocidad, más resistencia, más hambre.</span>
+            <span class="phase-detail"><span>Aparecen variantes nocturnas y los sonidos del bosque dejan de ser normales.</span></span>
+            <span class="phase-meter" aria-label="Dificultad 2 de 5">
+              <i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i>
+            </span>
+          </button>
+
+          <button class="phase-card" type="button" aria-expanded="false">
+            <span class="phase-plus" aria-hidden="true">+</span>
+            <span class="phase-day">DÍA 20</span>
+            <span class="phase-name">Tormentas Letales</span>
+            <span class="phase-desc">El cielo se rompe. Rayos, granizo de ceniza y tormentas que incineran lo que tocan.</span>
+            <span class="phase-detail"><span>Sobrevivir ya no depende de tu espada, sino de la solidez de tu refugio.</span></span>
+            <span class="phase-meter" aria-label="Dificultad 4 de 5">
+              <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i>
+            </span>
+          </button>
+
+          <button class="phase-card" type="button" aria-expanded="false">
+            <span class="phase-plus" aria-hidden="true">+</span>
+            <span class="phase-day">DÍA 30</span>
+            <span class="phase-name">El Abismo Final</span>
+            <span class="phase-desc">El sello se rompe y lo ancestral despierta. La última noche decide qué nombres permanecen.</span>
+            <span class="phase-detail"><span>Solo los que lleguen al amanecer serán recordados como leyenda.</span></span>
+            <span class="phase-meter" aria-label="Dificultad 5 de 5">
+              <i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reglas" aria-labelledby="rulesTitle">
+      <div class="section-inner">
+        <span class="section-ghost" aria-hidden="true">II</span>
+
+        <div class="section-head" data-reveal>
+          <p class="section-kicker">Capítulo II · Reglas &amp; mecánicas</p>
+          <h2 class="section-title" id="rulesTitle">LEYES DEL ABISMO</h2>
+          <p class="section-lead">El purgatorio no premia la suerte. <strong>Castiga cada error.</strong> Estas son las cuatro leyes que ningún participante puede romper.</p>
+        </div>
+
+        <div class="rules-grid" data-reveal>
+          <article class="rule-card">
+            <span class="rule-num">01</span>
+            <svg class="rule-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 5c-9 0-15 6.2-15 14.2 0 4.7 2.3 7.8 5 10v4.3c0 1.2 1 2.2 2.2 2.2h2.3v3.6c0 1.7 1.4 3.1 3.1 3.1h4.8c1.7 0 3.1-1.4 3.1-3.1v-3.6h2.3c1.2 0 2.2-1 2.2-2.2v-4.3c2.7-2.2 5-5.3 5-10C39 11.2 33 5 24 5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="18" cy="20" r="3.1" fill="currentColor"/>
+              <circle cx="30" cy="20" r="3.1" fill="currentColor"/>
+              <path d="M24 25v5m-4 5v3.2m8-3.2v3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <h3>1 Vida · Permaban</h3>
+            <p>Si tu corazón llega a cero, tu participación termina. No hay respawn, no hay revisión, no hay excepciones.</p>
+          </article>
+
+          <article class="rule-card">
+            <span class="rule-num">02</span>
+            <svg class="rule-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 41S8 31.6 8 20a9 9 0 0 1 16-6 9 9 0 0 1 16 6c0 11.6-16 21-16 21Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M12 6 36 42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+              <path d="M20 17l4 4-3 3 4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+            </svg>
+            <h3>Sin regeneración</h3>
+            <p>La regeneración natural está desactivada y la dificultad permanece al máximo. Cada corazón cuenta.</p>
+          </article>
+
+          <article class="rule-card">
+            <span class="rule-num">03</span>
+            <svg class="rule-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M8 40 36 12h5v5L13 45H8v-5ZM40 40 12 12H7v5l28 28h5v-5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="m11 37 4-4m22 4-4-4M11 11l4 4m22-4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+            </svg>
+            <h3>PvP regulado</h3>
+            <p>El combate entre jugadores solo es válido en zonas y ventanas anunciadas por la organización. La traición tiene consecuencias.</p>
+          </article>
+
+          <article class="rule-card">
+            <span class="rule-num">04</span>
+            <svg class="rule-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 4 40 10v12c0 9.6-6.4 16.5-16 21-9.6-4.5-16-11.4-16-21V10Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M17 18l14 14M31 18 17 32" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <h3>Cero hacks · Cero X-Ray</h3>
+            <p>Cualquier mod, cliente o textura que revele información oculta significa expulsión inmediata y veto permanente.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="miembros" aria-labelledby="membersTitle">
+      <div class="section-inner section-inner--wide">
+        <span class="section-ghost" aria-hidden="true">III</span>
+
+        <div class="section-head" data-reveal>
+          <p class="section-kicker">Capítulo III · Roster oficial</p>
+          <h2 class="section-title" id="membersTitle">LOS 40 ELEGIDOS</h2>
+          <p class="section-lead">Cuarenta nombres. Cuarenta almas. Una sola vida para demostrar por qué fueron elegidos. <strong>Haz clic en una ficha para ver su expediente.</strong></p>
+        </div>
+
+        <p class="members-note" data-reveal>El roster se revela por fases. Las fichas marcadas como «Por Revelar» se anunciarán antes de la apertura del servidor.</p>
+
+        <div class="members-toolbar" data-reveal>
+          <div class="member-search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.4"/>
+              <path d="m15.4 15.4 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <label class="sr-only" for="memberSearch">Buscar participante por nickname</label>
+            <input
+              id="memberSearch"
+              type="search"
+              placeholder="Buscar por nickname o lema…"
+              autocomplete="off"
+              spellcheck="false"
+              enterkeyhint="search">
+          </div>
+
+          <div class="member-filters" role="group" aria-label="Filtrar participantes">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Todos (<span data-count="all">40</span>)</button>
+            <button class="filter-btn" type="button" data-filter="confirmado" aria-pressed="false">Confirmados (<span data-count="confirmado">5</span>)</button>
+            <button class="filter-btn" type="button" data-filter="por-revelar" aria-pressed="false">Por Revelar (<span data-count="por-revelar">35</span>)</button>
+          </div>
+        </div>
+
+        <div class="members-status-line">
+          <span id="membersResult" aria-live="polite">Mostrando 40 de 40</span>
+          <span>5 confirmados · 35 por revelar</span>
+        </div>
+
+        <div class="member-grid" id="memberGrid"></div>
+        <p class="members-empty" id="membersEmpty" hidden>No hay almas que coincidan con esa búsqueda. Prueba con otro nombre o limpia los filtros.</p>
+      </div>
+    </section>
+
+    <section class="section" id="sponsors" aria-labelledby="sponsorsTitle">
+      <div class="section-inner">
+        <span class="section-ghost" aria-hidden="true">IV</span>
+
+        <div class="section-head" data-reveal>
+          <p class="section-kicker">Capítulo IV · Alianzas</p>
+          <h2 class="section-title" id="sponsorsTitle">ALIANZAS OFICIALES</h2>
+          <p class="section-lead">Ninguna supervivencia es solitaria. Estas marcas sostienen la infraestructura, la energía y el espectáculo de <strong>PERMADEATH</strong>.</p>
+        </div>
+
+        <div class="sponsor-grid" data-reveal>
+          <article class="sponsor-card" style="--brand:#79c143; --brand-rgb:121,193,67">
+            <span class="sponsor-index" aria-hidden="true">01</span>
+            <div class="sponsor-logo-box">
+              <svg class="sponsor-logo" viewBox="0 0 190 54" role="img" aria-labelledby="logoMonster">
+                <title id="logoMonster">Monster Energy</title>
+                <g fill="currentColor">
+                  <path d="M8 7h7L9.2 23h6L9 47H2l6-24H2z"/>
+                  <path d="M21 7h7l-5.8 16h6L22 47h-7l6-24h-6z"/>
+                  <path d="M34 7h7l-5.8 16h6L35 47h-7l6-24h-6z"/>
+                </g>
+                <text x="50" y="28" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" letter-spacing=".3">MONSTER</text>
+                <text x="51" y="43" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" letter-spacing="5">ENERGY</text>
+              </svg>
+            </div>
+            <div class="sponsor-content">
+              <h3>Monster Energy</h3>
+              <p class="sponsor-aporte"><span>Aporte oficial</span>Bebidas energéticas oficiales para las maratones nocturnas de supervivencia.</p>
+              <a class="sponsor-link" href="https://www.monsterenergy.com" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="sponsor-card" style="--brand:#00b8fc; --brand-rgb:0,184,252">
+            <span class="sponsor-index" aria-hidden="true">02</span>
+            <div class="sponsor-logo-box">
+              <svg class="sponsor-logo" viewBox="0 0 190 54" role="img" aria-labelledby="logoLogitech">
+                <title id="logoLogitech">Logitech G</title>
+                <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+                  <path d="m24 5 14 7.5v24L24 44 10 36.5v-24Z"/>
+                  <path d="M32.2 19.4a7.2 7.2 0 1 0 0 10.9v-5.2h-6.9" stroke-linecap="round"/>
+                </g>
+                <text x="50" y="32" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="800" letter-spacing="1.1">LOGITECH</text>
+                <text x="151" y="33" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="27" font-weight="900">G</text>
+              </svg>
+            </div>
+            <div class="sponsor-content">
+              <h3>Logitech G</h3>
+              <p class="sponsor-aporte"><span>Aporte oficial</span>Periféricos gaming de alta precisión y equipamiento para los participantes.</p>
+              <a class="sponsor-link" href="https://www.logitechg.com" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="sponsor-card" style="--brand:#f40009; --brand-rgb:244,0,9">
+            <span class="sponsor-index" aria-hidden="true">03</span>
+            <div class="sponsor-logo-box">
+              <svg class="sponsor-logo" viewBox="0 0 190 54" role="img" aria-labelledby="logoCoca">
+                <title id="logoCoca">Coca-Cola</title>
+                <g fill="currentColor">
+                  <text x="16" y="37" font-family="Brush Script MT, Segoe Script, Lucida Handwriting, cursive" font-size="33" font-style="italic" font-weight="700" letter-spacing="-.8" transform="rotate(-3 95 27)">Coca-Cola</text>
+                  <path d="M20 45c30 6 93 5 151-5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".68"/>
+                </g>
+              </svg>
+            </div>
+            <div class="sponsor-content">
+              <h3>Coca-Cola</h3>
+              <p class="sponsor-aporte"><span>Aporte oficial</span>Hidratación oficial de la comunidad y eventos especiales en vivo.</p>
+              <a class="sponsor-link" href="https://www.coca-cola.com" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="sponsor-card" style="--brand:#f5c400; --brand-rgb:245,196,0">
+            <span class="sponsor-index" aria-hidden="true">04</span>
+            <div class="sponsor-logo-box">
+              <svg class="sponsor-logo" viewBox="0 0 190 54" role="img" aria-labelledby="logoInca">
+                <title id="logoInca">Inca Kola</title>
+                <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                  <circle cx="24" cy="27" r="10.5"/>
+                  <path d="M24 7v6.5M24 40.5V47M4 27h6.5M37.5 27H44M9.8 12.8l4.6 4.6M33.6 36.6l4.6 4.6M38.2 12.8l-4.6 4.6M14.4 36.6l-4.6 4.6"/>
+                </g>
+                <path d="M17 27c2.1-5.2 11.9-5.2 14 0-2.1 5.2-11.9 5.2-14 0Z" fill="currentColor"/>
+                <text x="53" y="25" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="900" letter-spacing="1.5">INCA</text>
+                <text x="53" y="43.5" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="900" letter-spacing="1.5">KOLA</text>
+                <text x="145" y="43" font-family="Arial, Helvetica, sans-serif" font-size="6.7" font-weight="700" letter-spacing="2.2" opacity=".8">PERÚ</text>
+              </svg>
+            </div>
+            <div class="sponsor-content">
+              <h3>Inca Kola</h3>
+              <p class="sponsor-aporte"><span>Aporte oficial</span>El sabor oficial del Perú acompañando cada transmisión del evento.</p>
+              <a class="sponsor-link" href="https://www.incakola.com.pe" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="sponsor-card" style="--brand:#ef2b2d; --brand-rgb:239,43,45">
+            <span class="sponsor-index" aria-hidden="true">05</span>
+            <div class="sponsor-logo-box">
+              <svg class="sponsor-logo" viewBox="0 0 190 54" role="img" aria-labelledby="logoBembos">
+                <title id="logoBembos">Bembos</title>
+                <g fill="currentColor">
+                  <path d="M8 22.5c0-8 7.2-13.5 16.5-13.5S41 14.5 41 22.5H8Z"/>
+                  <path d="M8.5 27.7h32v4.2h-32z"/>
+                  <path d="M10 35.8c0 6.7 6 10.7 14.5 10.7S39 42.5 39 35.8H10Z"/>
+                </g>
+                <g fill="#080303" opacity=".95">
+                  <circle cx="17" cy="17.5" r=".9"/>
+                  <circle cx="24.5" cy="14.2" r=".9"/>
+                  <circle cx="32" cy="18.2" r=".9"/>
+                </g>
+                <text x="53" y="29" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900" letter-spacing="1.4">BEMBOS</text>
+                <text x="54" y="43" font-family="Arial, Helvetica, sans-serif" font-size="7" font-weight="700" letter-spacing="4.2">HAMBURGUESAS</text>
+              </svg>
+            </div>
+            <div class="sponsor-content">
+              <h3>Bembos</h3>
+              <p class="sponsor-aporte"><span>Aporte oficial</span>Combos oficiales y recompensas gastronómicas para los sobrevivientes.</p>
+              <a class="sponsor-link" href="https://www.bembos.com.pe" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="sponsor-card" style="--brand:#00a9e0; --brand-rgb:0,169,224">
+            <span class="sponsor-index" aria-hidden="true">06</span>
+            <div class="sponsor-logo-box">
+              <svg class="sponsor-logo" viewBox="0 0 190 54" role="img" aria-labelledby="logoEntel">
+                <title id="logoEntel">Entel Perú</title>
+                <g fill="currentColor">
+                  <circle cx="9" cy="37" r="2.3"/>
+                  <circle cx="16" cy="31.5" r="2.3"/>
+                  <circle cx="23" cy="24.5" r="2.3"/>
+                  <circle cx="30" cy="16.5" r="2.3"/>
+                  <path d="M8 22c9-2.8 16.5-7.3 22-12.2" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".52" stroke-linecap="round"/>
+                </g>
+                <text x="43" y="37" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="800" letter-spacing="-.6">entel</text>
+                <text x="118" y="36" font-family="Arial, Helvetica, sans-serif" font-size="7.5" font-weight="700" letter-spacing="3.2" opacity=".82">PERÚ</text>
+              </svg>
+            </div>
+            <div class="sponsor-content">
+              <h3>Entel Perú</h3>
+              <p class="sponsor-aporte"><span>Aporte oficial</span>Conectividad de baja latencia y soporte de red para los jugadores.</p>
+              <a class="sponsor-link" href="https://www.entel.pe" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="sponsor-card" style="--brand:#e4002b; --brand-rgb:228,0,43">
+            <span class="sponsor-index" aria-hidden="true">07</span>
+            <div class="sponsor-logo-box">
+              <svg class="sponsor-logo" viewBox="0 0 190 54" role="img" aria-labelledby="logoRedBull">
+                <title id="logoRedBull">Red Bull</title>
+                <g>
+                  <circle cx="25" cy="27" r="12.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M14.5 30.5c-4-2.3-6.2-6.4-5.3-10.7 3.2 1 5.8 3.3 7.1 6.1l-1.7 1.9 3.3.8-1.2 3.4ZM35.5 30.5c4-2.3 6.2-6.4 5.3-10.7-3.2 1-5.8 3.3-7.1 6.1l1.7 1.9-3.3.8 1.2 3.4Z" fill="currentColor"/>
+                  <path d="m19 20.6 3.1 2 2.9-3 2.9 3 3.1-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <text x="51" y="27" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing=".5">RED</text>
+                <text x="51" y="44" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing=".5">BULL</text>
+                <text x="103" y="43" font-family="Arial, Helvetica, sans-serif" font-size="6.5" font-weight="700" letter-spacing="2.3" opacity=".72">ENERGY DRINK</text>
+              </svg>
+            </div>
+            <div class="sponsor-content">
+              <h3>Red Bull</h3>
+              <p class="sponsor-aporte"><span>Aporte oficial</span>Impulso oficial para los desafíos extremos y eventos de Luna de Sangre.</p>
+              <a class="sponsor-link" href="https://www.redbull.com" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="sponsor-card" style="--brand:#e0002a; --brand-rgb:224,0,42">
+            <span class="sponsor-index" aria-hidden="true">08</span>
+            <div class="sponsor-logo-box">
+              <svg class="sponsor-logo" viewBox="0 0 190 54" role="img" aria-labelledby="logoHyperX">
+                <title id="logoHyperX">HyperX</title>
+                <path d="M7 8h8.3v13.2L24.5 8H34L22 26.7 34.7 46H24.8l-9.5-14.2V46H7Z" fill="currentColor"/>
+                <text x="47" y="33" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" letter-spacing="1.1">HYPERX</text>
+                <path d="M158 33h20" stroke="currentColor" stroke-width="2" opacity=".58"/>
+              </svg>
+            </div>
+            <div class="sponsor-content">
+              <h3>HyperX</h3>
+              <p class="sponsor-aporte"><span>Aporte oficial</span>Audio envolvente y micrófonos profesionales para la comunicación del servidor.</p>
+              <a class="sponsor-link" href="https://hyperx.com" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="sponsor-card" style="--brand:#44d62c; --brand-rgb:68,214,44">
+            <span class="sponsor-index" aria-hidden="true">09</span>
+            <div class="sponsor-logo-box">
+              <svg class="sponsor-logo" viewBox="0 0 190 54" role="img" aria-labelledby="logoRazer">
+                <title id="logoRazer">Razer</title>
+                <g fill="currentColor">
+                  <path d="m25 4 4.7 8.5-4.7 3.1-4.7-3.1Z"/>
+                  <path d="m12.7 14.8 5.8 6.9-4 2.7-4.2-2.1-3.8 2.5-1.2-4.6Z"/>
+                  <path d="m37.3 14.8-5.8 6.9 4 2.7 4.2-2.1 3.8 2.5 1.2-4.6Z"/>
+                  <path d="M23.7 17.2h2.6l1.7 12.6L25 46l-3-16.2Z"/>
+                  <path d="m15.6 24.2 5 4.2-5.5 12.3-4.1-8.7Z"/>
+                  <path d="m34.4 24.2-5 4.2 5.5 12.3 4.1-8.7Z"/>
+                </g>
+                <text x="50" y="33" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="900" letter-spacing="3.1">RAZER</text>
+              </svg>
+            </div>
+            <div class="sponsor-content">
+              <h3>Razer</h3>
+              <p class="sponsor-aporte"><span>Aporte oficial</span>Hardware de alto rendimiento y premios para los finalistas de la temporada.</p>
+              <a class="sponsor-link" href="https://www.razer.com" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="sponsor-card" style="--brand:#5865f2; --brand-rgb:88,101,242">
+            <span class="sponsor-index" aria-hidden="true">10</span>
+            <div class="sponsor-logo-box">
+              <svg class="sponsor-logo" viewBox="0 0 190 54" role="img" aria-labelledby="logoDiscord">
+                <title id="logoDiscord">Discord</title>
+                <g transform="translate(7 11) scale(1.34)" fill="currentColor">
+                  <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.011c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.419 0 1.334-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.419 0 1.334-.946 2.419-2.157 2.419Z"/>
+                </g>
+                <text x="47" y="35" font-family="Arial Rounded MT Bold, Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="-.7">discord</text>
+              </svg>
+            </div>
+            <div class="sponsor-content">
+              <h3>Discord</h3>
+              <p class="sponsor-aporte"><span>Aporte oficial</span>Plataforma oficial de comunicación, roles y sala de espera del servidor.</p>
+              <a class="sponsor-link" href="https://discord.com" target="_blank" rel="noopener noreferrer">Visitar sitio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="#inicio" aria-label="PERMADEATH — volver al inicio">
+        <svg class="brand-emblem" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3 45 24 24 45 3 24Z" stroke="currentColor" stroke-width="1.2" opacity=".82"/>
+          <path d="M15 33 33 15M15.4 15h5.2l-5.2 5.2V15ZM27.4 33h5.2v-5.2L27.4 33Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 18.2 29.8 24 24 29.8 18.2 24Z" fill="currentColor" opacity=".8"/>
+        </svg>
+        <strong>PERMADEATH</strong>
+      </a>
+
+      <nav class="footer-nav" aria-label="Navegación del pie de página">
+        <a href="#contador">Contador</a>
+        <a href="#lore">Lore</a>
+        <a href="#reglas">Reglas</a>
+        <a href="#miembros">Miembros</a>
+        <a href="#sponsors">Sponsors</a>
+      </nav>
+
+      <a class="footer-discord" href="#DISCORD_INVITE" data-discord target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.011c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.419 0 1.334-.956 2.419-2.157 2.419Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.419 0 1.334-.946 2.419-2.157 2.419Z"/>
+        </svg>
+        Unirse al Discord
+      </a>
+
+      <p class="footer-legal">Web de evento comunitario / Fan-made event · Marcas y logotipos pertenecen a sus respectivos dueños · © 2027 PERMADEATH. Una vida. Sin segundas oportunidades.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="member-modal" id="memberModal" aria-labelledby="modalName">
+    <div class="modal-frame">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar ficha del participante">✕</button>
+
+      <div class="modal-skin-side" id="modalSkinSide">
+        <img id="modalSkin" src="" alt="">
+      </div>
+
+      <div class="modal-info">
+        <span class="modal-kicker" id="modalNumber">PARTICIPANTE #01</span>
+        <h2 class="modal-name" id="modalName">—</h2>
+        <div class="modal-chips" id="modalChips"></div>
+        <blockquote class="modal-quote" id="modalQuote"></blockquote>
+        <dl class="modal-stats">
+          <div>
+            <dt>Vidas</dt>
+            <dd>1/1</dd>
+          </div>
+          <div>
+            <dt>Días sobrevividos</dt>
+            <dd>0</dd>
+          </div>
+          <div>
+            <dt>Estado</dt>
+            <dd>Listo para el inicio</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p style="position:fixed;z-index:30;left:50%;bottom:20px;transform:translateX(-50%);width:min(90vw,520px);padding:14px;background:#180403;border:1px solid #d4af37;color:#fff6df;text-align:center;font-family:monospace;">
+      Activa JavaScript para ver la cuenta regresiva, el roster y las fichas de los participantes. El evento comienza el 15 de enero de 2027 a las 12:00 PM (Perú).
+    </p>
+  </noscript>
+
+  <script>
+    /* ============================================================
+       CONFIGURACIÓN DEL EVENTO
+       Reemplaza "#DISCORD_INVITE" por la invitación real de Discord.
+       ============================================================ */
+    const EVENT_CONFIG = Object.freeze({
+      targetDate: "2027-01-15T12:00:00-05:00",
+      discordInvite: "#DISCORD_INVITE",
+      eventName: "PERMADEATH"
+    });
+
+    (() => {
+      "use strict";
+
+      const $ = (selector, context = document) => context.querySelector(selector);
+      const $$ = (selector, context = document) => Array.from(context.querySelectorAll(selector));
+      const pad = (value, length = 2) => String(value).padStart(length, "0");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------- Fecha objetivo (hora exacta de Perú) ---------- */
+      const targetDate = new Date(EVENT_CONFIG.targetDate);
+      const targetTime = targetDate.getTime();
+
+      if (!Number.isFinite(targetTime)) {
+        console.error("La fecha objetivo de EVENT_CONFIG no es válida:", EVENT_CONFIG.targetDate);
+        return;
+      }
+
+      const dom = {
+        header: $("#siteHeader"),
+        timer: $("#timer"),
+        days: $("#days"),
+        hours: $("#hours"),
+        minutes: $("#minutes"),
+        seconds: $("#seconds"),
+        milliseconds: $("#milliseconds"),
+        clockShell: $("#clockShell"),
+        countdownMeta: $("#countdownMeta"),
+        statusLine: $("#statusLine"),
+        targetTime: $("#targetTime"),
+        eventLive: $("#eventLive"),
+        soundToggle: $("#soundToggle"),
+        soundState: $("#soundState"),
+        toast: $("#toast"),
+        memberGrid: $("#memberGrid"),
+        membersResult: $("#membersResult"),
+        membersEmpty: $("#membersEmpty"),
+        memberSearch: $("#memberSearch"),
+        memberModal: $("#memberModal"),
+        modalClose: $("#modalClose"),
+        modalSkin: $("#modalSkin"),
+        modalSkinSide: $("#modalSkinSide"),
+        modalNumber: $("#modalNumber"),
+        modalName: $("#modalName"),
+        modalChips: $("#modalChips"),
+        modalQuote: $("#modalQuote")
+      };
+
+      const values = {
+        days: dom.days,
+        hours: dom.hours,
+        minutes: dom.minutes,
+        seconds: dom.seconds,
+        milliseconds: dom.milliseconds
+      };
+
+      let lastValues = Object.create(null);
+      let isOpen = false;
+      let countdownFrame = 0;
+      let toastTimer = 0;
+
+      function showToast(message) {
+        dom.toast.textContent = message;
+        dom.toast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          dom.toast.classList.remove("is-visible");
+        }, 4400);
+      }
+
+      /* ---------- Enlaces de Discord ---------- */
+      const discordLinks = $$("[data-discord]");
+      const isPlaceholder = EVENT_CONFIG.discordInvite.startsWith("#");
+
+      discordLinks.forEach((link) => {
+        link.href = isPlaceholder ? "#" : EVENT_CONFIG.discordInvite;
+        if (isPlaceholder) {
+          link.removeAttribute("target");
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            showToast("La invitación oficial se habilitará muy pronto. ¡Atento al anuncio!");
+          });
+        } else {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+      });
+
+      /* ---------- Cuenta regresiva ---------- */
+      function setValue(element, next) {
+        const key = element.id;
+        if (lastValues[key] !== next) {
+          element.textContent = next;
+          lastValues[key] = next;
+        }
+      }
+
+      function renderCountdown(remaining) {
+        const safeRemaining = Math.max(0, remaining);
+        const days = Math.floor(safeRemaining / 86400000);
+        const hours = Math.floor(safeRemaining / 3600000) % 24;
+        const minutes = Math.floor(safeRemaining / 60000) % 60;
+        const seconds = Math.floor(safeRemaining / 1000) % 60;
+        const milliseconds = Math.floor(safeRemaining % 1000);
+
+        setValue(values.days, pad(days));
+        setValue(values.hours, pad(hours));
+        setValue(values.minutes, pad(minutes));
+        setValue(values.seconds, pad(seconds));
+        setValue(values.milliseconds, pad(milliseconds, 3));
+      }
+
+      function openEvent() {
+        if (isOpen) return;
+        isOpen = true;
+
+        renderCountdown(0);
+        document.body.classList.add("is-live");
+        dom.timer.hidden = true;
+        dom.countdownMeta.hidden = true;
+        dom.eventLive.hidden = false;
+        dom.eventLive.classList.add("is-live");
+        document.title = "¡LAS PUERTAS SE HAN ABIERTO! | PERMADEATH";
+
+        if (window.SoundEngine) window.SoundEngine.stop();
+        cancelAnimationFrame(countdownFrame);
+      }
+
+      function updateCountdown() {
+        if (isOpen) return;
+
+        const now = (window.performance && performance.timeOrigin)
+          ? performance.timeOrigin + performance.now()
+          : Date.now();
+        const remaining = targetTime - now;
+
+        if (remaining <= 0) {
+          openEvent();
+          return;
+        }
+
+        renderCountdown(remaining);
+        countdownFrame = requestAnimationFrame(updateCountdown);
+      }
+
+      if (targetTime <= Date.now()) {
+        openEvent();
+      } else {
+        renderCountdown(targetTime - Date.now());
+        countdownFrame = requestAnimationFrame(updateCountdown);
+      }
+
+      /* ---------- Datos finales de fecha ---------- */
+      dom.targetTime.dateTime = EVENT_CONFIG.targetDate;
+      dom.targetTime.title = new Intl.DateTimeFormat("es-PE", {
+        dateStyle: "full",
+        timeStyle: "long",
+        timeZone: "America/Lima"
+      }).format(targetDate);
+
+      /* ============================================================
+         ROSTER OFICIAL — reemplaza los nombres provisionales aquí.
+         estado: "confirmado" | "por-revelar"
+         ============================================================ */
+      const PARTICIPANTES = [
+        { numero: 1, nick: "_PetitAless", estado: "confirmado", frase: "La luna puede ser roja; mis manos ya lo eran antes." },
+        { numero: 2, nick: "nessstorr", estado: "confirmado", frase: "No vine a sobrevivir. Vine a que me recuerden." },
+        { numero: 3, nick: "ZzzangelzzZ", estado: "confirmado", frase: "Los ángeles también afilan espadas." },
+        { numero: 4, nick: "dnnial", estado: "confirmado", frase: "El silencio es mi arma más afilada." },
+        { numero: 5, nick: "SloppyRacketeer", estado: "confirmado", frase: "Juego sucio, pero jamás pierdo la sonrisa." },
+
+        { numero: 6, nick: "KarmaticWolf", estado: "por-revelar", frase: "El karma no existe. Yo lo cobro." },
+        { numero: 7, nick: "VillaNova", estado: "por-revelar", frase: "Reconstruiré el mundo sobre tus ruinas." },
+        { numero: 8, nick: "DraxenBlack", estado: "por-revelar", frase: "La oscuridad me enseñó a ver." },
+        { numero: 9, nick: "LunariaVT", estado: "por-revelar", frase: "Nací en la luna equivocada." },
+        { numero: 10, nick: "SombraEterna", estado: "por-revelar", frase: "Mi sombra te encontrará primero." },
+        { numero: 11, nick: "Ithanox", estado: "por-revelar", frase: "No corro. Persigo." },
+        { numero: 12, nick: "MelancolíaX", estado: "por-revelar", frase: "Cada bloque que rompo es un recuerdo." },
+        { numero: 13, nick: "TurboCholo", estado: "por-revelar", frase: "Rápido para minar, más rápido para huir." },
+        { numero: 14, nick: "NixieCraft", estado: "por-revelar", frase: "Pequeña, letal, imposible de encontrar." },
+        { numero: 15, nick: "ZorroDeCeniza", estado: "por-revelar", frase: "El fuego borra mis huellas." },
+        { numero: 16, nick: "RuneKeeper", estado: "por-revelar", frase: "Conozco el nombre verdadero de las piedras." },
+        { numero: 17, nick: "BladeOfDusk", estado: "por-revelar", frase: "Mi filo solo descansa al amanecer." },
+        { numero: 18, nick: "PochoPeruano", estado: "por-revelar", frase: "Causa, ceviche y supervivencia." },
+        { numero: 19, nick: "VerdorLetal", estado: "por-revelar", frase: "La naturaleza también sabe matar." },
+        { numero: 20, nick: "HexaFlame", estado: "por-revelar", frase: "Seis lados, una sola oportunidad." },
+        { numero: 21, nick: "MishiAsesino", estado: "por-revelar", frase: "Ronroneo antes de acuchillar." },
+        { numero: 22, nick: "GhostPixel", estado: "por-revelar", frase: "Ya estoy detrás de ti." },
+        { numero: 23, nick: "CobreViejo", estado: "por-revelar", frase: "Vale más mi pico que tu armadura." },
+        { numero: 24, nick: "NocturnoX", estado: "por-revelar", frase: "El sol es para los débiles." },
+        { numero: 25, nick: "DamaDeHierro", estado: "por-revelar", frase: "La armadura no hace al guerrero." },
+        { numero: 26, nick: "TumiLegend", estado: "por-revelar", frase: "Forjado por los dioses del Perú." },
+        { numero: 27, nick: "CeroPiedad", estado: "por-revelar", frase: "El nombre lo dice todo." },
+        { numero: 28, nick: "AlbaRoja", estado: "por-revelar", frase: "Amaneceré sobre tu tumba." },
+        { numero: 29, nick: "JetKun", estado: "por-revelar", frase: "Velocidad sin frenos ni piedad." },
+        { numero: 30, nick: "Mística", estado: "por-revelar", frase: "Puedo oler el miedo en tu inventario." },
+        { numero: 31, nick: "CuyVolador", estado: "por-revelar", frase: "Nadie sospecha del roedor." },
+        { numero: 32, nick: "FuriaAndina", estado: "por-revelar", frase: "La altura no me quita el aire: me lo da." },
+        { numero: 33, nick: "PanConChicharrón", estado: "por-revelar", frase: "Desayuno antes de destruirte." },
+        { numero: 34, nick: "OnyxWolf", estado: "por-revelar", frase: "Aúllo cuando cae la última vida." },
+        { numero: 35, nick: "SerpienteDeCobre", estado: "por-revelar", frase: "Me arrastro, espero, muerdo." },
+        { numero: 36, nick: "TemploOculto", estado: "por-revelar", frase: "Veinte trampas y una puerta." },
+        { numero: 37, nick: "YanaPuma", estado: "por-revelar", frase: "El puma negro no pide permiso." },
+        { numero: 38, nick: "ÚltimoEco", estado: "por-revelar", frase: "Soy el sonido que queda cuando todos callan." },
+        { numero: 39, nick: "CazadorDeSueños", estado: "por-revelar", frase: "Tus sueños son mi botín." },
+        { numero: 40, nick: "FénixRoto", estado: "por-revelar", frase: "Resucitar no está en las reglas." }
+      ];
+
+      /* ---------- Utilidades de roster ---------- */
+      const escapeHTML = (value) => String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+      const normalize = (value) => String(value)
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+
+      const skinURL = (nick, size) =>
+        "https://mc-heads.net/body/" + encodeURIComponent(nick) + "/" + size;
+
+      function attachSkinFallback(img) {
+        let step = 0;
+        img.addEventListener("error", () => {
+          step += 1;
+          if (step === 1 && !/\/Steve\//.test(img.src)) {
+            img.src = skinURL("Steve", img.dataset.size || "180");
+            return;
+          }
+          img.removeAttribute("src");
+          const holder = img.closest(".member-skin, .modal-skin-side");
+          if (holder) holder.classList.add("skin-missing");
+        });
+      }
+
+      /* ---------- Construcción de fichas ---------- */
+      const memberCards = [];
+      const memberFragment = document.createDocumentFragment();
+      const seenNumbers = new Set();
+
+      PARTICIPANTES.forEach((player) => {
+        if (seenNumbers.has(player.numero)) return;
+        seenNumbers.add(player.numero);
+
+        const number = pad(player.numero);
+        const isConfirmed = player.estado === "confirmado";
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "member-card";
+        card.dataset.index = String(memberCards.length);
+        card.setAttribute("aria-label", "Ver ficha de " + player.nick + ", participante número " + player.numero);
+
+        card.innerHTML =
+          '<span class="member-glare" aria-hidden="true"></span>' +
+          '<span class="member-top">' +
+            '<span class="member-number">#' + number + '</span>' +
+            (isConfirmed
+              ? '<span class="state-chip state-chip--alive"><i aria-hidden="true"></i>VIVO</span>'
+              : '<span class="state-chip state-chip--unrevealed">POR REVELAR</span>') +
+          '</span>' +
+          '<span class="member-skin">' +
+            '<img src="' + skinURL(player.nick, 180) + '" alt="Skin de ' + escapeHTML(player.nick) + '" loading="lazy" decoding="async" data-size="180">' +
+          '</span>' +
+          '<span class="member-body">' +
+            '<span class="member-name">' + escapeHTML(player.nick) + '</span>' +
+            '<span class="member-quote">«' + escapeHTML(player.frase) + '»</span>' +
+            '<span class="member-foot">' +
+              (isConfirmed ? '<span class="confirm-tag">CONFIRMADO</span>' : '<span></span>') +
+              '<span class="view-hint">' + (isConfirmed ? 'VER FICHA ↗' : 'VER FICHA ↗') + '</span>' +
+            '</span>' +
+          '</span>';
+
+        const img = card.querySelector("img");
+        attachSkinFallback(img);
+
+        card.addEventListener("click", () => openMemberModal(player, card));
+        memberFragment.appendChild(card);
+        memberCards.push({ el: card, player });
+      });
+
+      dom.memberGrid.appendChild(memberFragment);
+
+      /* ---------- Contadores de filtros ---------- */
+      const total = PARTICIPANTES.length;
+      const confirmedTotal = PARTICIPANTES.filter((p) => p.estado === "confirmado").length;
+      const pendingTotal = total - confirmedTotal;
+
+      $$("[data-count]").forEach((node) => {
+        const key = node.dataset.count;
+        if (key === "all") node.textContent = String(total);
+        if (key === "confirmado") node.textContent = String(confirmedTotal);
+        if (key === "por-revelar") node.textContent = String(pendingTotal);
+      });
+
+      /* ---------- Búsqueda + filtros ---------- */
+      const filterButtons = $$(".filter-btn");
+      let activeFilter = "all";
+      let activeQuery = "";
+
+      function applyRosterFilter() {
+        let visible = 0;
+
+        memberCards.forEach(({ el, player }) => {
+          const matchesFilter =
+            activeFilter === "all" ||
+            (activeFilter === "confirmado" && player.estado === "confirmado") ||
+            (activeFilter === "por-revelar" && player.estado !== "confirmado");
+
+          const haystack = normalize(player.nick + " " + player.frase + " #" + pad(player.numero));
+          const matchesQuery = activeQuery === "" || haystack.includes(activeQuery);
+
+          const show = matchesFilter && matchesQuery;
+          el.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        dom.membersEmpty.hidden = visible !== 0;
+        dom.membersResult.textContent = "Mostrando " + visible + " de " + total;
+      }
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          activeFilter = button.dataset.filter || "all";
+          filterButtons.forEach((item) => {
+            const isActive = item === button;
+            item.classList.toggle("is-active", isActive);
+            item.setAttribute("aria-pressed", isActive ? "true" : "false");
+          });
+          applyRosterFilter();
+        });
+      });
+
+      dom.memberSearch.addEventListener("input", () => {
+        activeQuery = normalize(dom.memberSearch.value);
+        applyRosterFilter();
+      });
+
+      applyRosterFilter();
+
+      /* ---------- Inclinación 3D de las fichas ---------- */
+      const canTilt =
+        !reduceMotion &&
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      if (canTilt) {
+        const maxTilt = 7;
+
+        memberCards.forEach(({ el }) => {
+          const glare = el.querySelector(".member-glare");
+
+          el.addEventListener("pointermove", (event) => {
+            if (el.hidden) return;
+            const rect = el.getBoundingClientRect();
+            const px = (event.clientX - rect.left) / rect.width;
+            const py = (event.clientY - rect.top) / rect.height;
+            const ry = ((px - 0.5) * 2 * maxTilt).toFixed(2) + "deg";
+            const rx = ((0.5 - py) * 2 * maxTilt).toFixed(2) + "deg";
+            el.style.setProperty("--rx", rx);
+            el.style.setProperty("--ry", ry);
+            el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+            el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+            if (glare) glare.style.opacity = "1";
+          });
+
+          el.addEventListener("pointerleave", () => {
+            el.style.setProperty("--rx", "0deg");
+            el.style.setProperty("--ry", "0deg");
+            if (glare) glare.style.opacity = "";
+          });
+        });
+      }
+
+      /* ---------- Modal de jugador ---------- */
+      let lastFocused = null;
+
+      function openMemberModal(player, trigger) {
+        lastFocused = trigger || null;
+
+        dom.modalNumber.textContent = "PARTICIPANTE #" + pad(player.numero);
+        dom.modalName.textContent = player.nick;
+        dom.modalQuote.textContent = "«" + player.frase + "»";
+
+        dom.modalChips.innerHTML =
+          '<span class="state-chip ' + (player.estado === "confirmado" ? "state-chip--alive" : "state-chip--unrevealed") + '">' +
+            (player.estado === "confirmado" ? '<i aria-hidden="true"></i>VIVO' : "POR REVELAR") +
+          '</span>' +
+          (player.estado === "confirmado" ? '<span class="confirm-tag">CONFIRMADO</span>' : "");
+
+        dom.modalSkinSide.classList.remove("skin-missing");
+        dom.modalSkin.dataset.size = "320";
+        dom.modalSkin.alt = "Skin de " + player.nick;
+        dom.modalSkin.src = skinURL(player.nick, 320);
+
+        if (typeof dom.memberModal.showModal === "function") {
+          dom.memberModal.showModal();
+        } else {
+          dom.memberModal.setAttribute("open", "");
+        }
+
+        document.body.classList.add("modal-open");
+      }
+
+      function closeMemberModal() {
+        if (dom.memberModal.open && typeof dom.memberModal.close === "function") {
+          dom.memberModal.close();
+        } else {
+          dom.memberModal.removeAttribute("open");
+          document.body.classList.remove("modal-open");
+        }
+        if (lastFocused) lastFocused.focus();
+      }
+
+      attachSkinFallback(dom.modalSkin);
+
+      dom.modalClose.addEventListener("click", closeMemberModal);
+
+      dom.memberModal.addEventListener("click", (event) => {
+        if (event.target === dom.memberModal) closeMemberModal();
+      });
+
+      dom.memberModal.addEventListener("close", () => {
+        document.body.classList.remove("modal-open");
+      });
+
+      /* ---------- Fases interactivas ---------- */
+      $$(".phase-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const isOpen = card.classList.toggle("is-open");
+          card.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+      });
+
+      /* ---------- Motor de sonido (Web Audio) ---------- */
+      const SoundEngine = {
+        ctx: null,
+        timer: 0,
+        enabled: false,
+
+        ensure() {
+          if (this.ctx) return this.ctx;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          try {
+            this.ctx = new AudioCtx();
+          } catch (error) {
+            this.ctx = null;
+          }
+          return this.ctx;
+        },
+
+        beep(frequency, duration, volume) {
+          const ctx = this.ctx;
+          if (!ctx || ctx.state !== "running") return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const now = ctx.currentTime;
+
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(frequency, now);
+          gain.gain.setValueAtTime(0, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.006);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        },
+
+        tick() {
+          if (!this.enabled || isOpen) return;
+          const ms = Math.floor((targetTime - Date.now()) % 1000);
+          const urgent = targetTime - Date.now() <= 60000;
+          this.beep(urgent ? 1320 : 1040, 0.055, 0.028);
+          if (ms < 200) this.beep(680, 0.09, 0.018);
+        },
+
+        start() {
+          const ctx = this.ensure();
+          if (!ctx) return false;
+          if (ctx.state === "suspended") ctx.resume();
+          this.enabled = true;
+          clearInterval(this.timer);
+          this.timer = window.setInterval(() => this.tick(), 1000);
+          this.beep(880, 0.12, 0.035);
+          return true;
+        },
+
+        stop() {
+          this.enabled = false;
+          clearInterval(this.timer);
+          this.timer = 0;
+        }
+      };
+
+      window.SoundEngine = SoundEngine;
+
+      dom.soundToggle.addEventListener("click", () => {
+        const nextState = !SoundEngine.enabled;
+        if (nextState) {
+          const started = SoundEngine.start();
+          if (!started) {
+            showToast("Tu navegador no permite audio en este momento.");
+            return;
+          }
+        } else {
+          SoundEngine.stop();
+        }
+
+        dom.soundToggle.classList.toggle("is-on", nextState);
+        dom.soundToggle.setAttribute("aria-pressed", nextState ? "true" : "false");
+        dom.soundToggle.setAttribute(
+          "aria-label",
+          nextState ? "Desactivar sonido de cuenta regresiva" : "Activar sonido de cuenta regresiva"
+        );
+        dom.soundState.textContent = nextState ? "AUDIO ON" : "AUDIO OFF";
+        showToast(nextState ? "Audio activado: el reloj ya late contigo." : "Audio desactivado.");
+      });
+
+      /* ---------- Brasas (canvas) ---------- */
+      (() => {
+        const canvas = $("#emberCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let particles = [];
+        let raf = 0;
+
+        function makeParticle(seed) {
+          const depth = Math.random();
+          return {
+            x: Math.random() * width,
+            y: seed ? Math.random() * height : height + Math.random() * 40,
+            r: 0.5 + depth * 1.7,
+            speed: 0.16 + depth * 0.62,
+            drift: (Math.random() - 0.5) * 0.24,
+            sway: Math.random() * Math.PI * 2,
+            swaySpeed: 0.004 + Math.random() * 0.01,
+            alpha: 0.12 + depth * 0.42,
+            hue: Math.random() > 0.7 ? 40 : 18
+          };
+        }
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          canvas.style.width = width + "px";
+          canvas.style.height = height + "px";
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const target = reduceMotion ? 18 : Math.round(Math.min(120, Math.max(34, width / 15)));
+          particles = Array.from({ length: target }, () => makeParticle(true));
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < particles.length; i += 1) {
+            const p = particles[i];
+            p.sway += p.swaySpeed;
+            p.y -= p.speed;
+            p.x += p.drift + Math.sin(p.sway) * 0.16;
+
+            if (p.y < -12) {
+              particles[i] = makeParticle(false);
+              continue;
+            }
+
+            const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 7);
+            glow.addColorStop(0, "hsla(" + p.hue + ", 100%, 62%, " + p.alpha + ")");
+            glow.addColorStop(0.4, "hsla(" + p.hue + ", 100%, 52%, " + (p.alpha * 0.34) + ")");
+            glow.addColorStop(1, "hsla(" + p.hue + ", 100%, 46%, 0)");
+
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          raf = requestAnimationFrame(draw);
+        }
+
+        resize();
+        window.addEventListener("resize", resize, { passive: true });
+
+        if (!reduceMotion) {
+          raf = requestAnimationFrame(draw);
+        }
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            cancelAnimationFrame(raf);
+            raf = 0;
+          } else if (!raf && !reduceMotion) {
+            raf = requestAnimationFrame(draw);
+          }
+        });
+      })();
+
+      /* ---------- Parallax sutil del fondo ---------- */
+      if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        const scene = $("#sceneArt");
+        let parallaxFrame = 0;
+        let targetX = 0;
+        let targetY = 0;
+
+        window.addEventListener("pointermove", (event) => {
+          const nx = event.clientX / window.innerWidth - 0.5;
+          const ny = event.clientY / window.innerHeight - 0.5;
+          targetX = (-nx * 16).toFixed(1) + "px";
+          targetY = (-ny * 10).toFixed(1) + "px";
+
+          if (!parallaxFrame) {
+            parallaxFrame = requestAnimationFrame(() => {
+              if (scene) {
+                scene.style.setProperty("--bg-x", targetX);
+                scene.style.setProperty("--bg-y", targetY);
+              }
+              parallaxFrame = 0;
+            });
+          }
+        }, { passive: true });
+      }
+
+      /* ---------- Header sticky + scrollspy ---------- */
+      const navLinks = $$(".site-nav a");
+      const spyTargets = navLinks
+        .map((link) => {
+          const id = link.getAttribute("href").slice(1);
+          const section = document.getElementById(id);
+          return section ? { link, section } : null;
+        })
+        .filter(Boolean);
+
+      function syncHeaderHeight() {
+        if (dom.header) {
+          document.documentElement.style.setProperty(
+            "--header-h",
+            dom.header.offsetHeight + "px"
+          );
+        }
+      }
+
+      function updateActiveNav() {
+        const offset = (dom.header ? dom.header.offsetHeight : 68) + 120;
+        let current = spyTargets[0];
+
+        spyTargets.forEach((target) => {
+          if (target.section.getBoundingClientRect().top <= offset) current = target;
+        });
+
+        if (window.scrollY < 60) current = spyTargets[0];
+
+        spyTargets.forEach((target) => {
+          if (target === current) {
+            target.link.setAttribute("aria-current", "location");
+          } else {
+            target.link.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      let scrollFrame = 0;
+
+      function onScroll() {
+        if (dom.header) {
+          dom.header.classList.toggle("is-scrolled", window.scrollY > 14);
+        }
+
+        if (!scrollFrame) {
+          scrollFrame = requestAnimationFrame(() => {
+            updateActiveNav();
+            scrollFrame = 0;
+          });
+        }
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", () => {
+        syncHeaderHeight();
+        onScroll();
+      }, { passive: true });
+
+      syncHeaderHeight();
+      onScroll();
+      window.addEventListener("load", syncHeaderHeight, { once: true });
+
+      /* ---------- Aparición al hacer scroll ---------- */
+      const revealItems = $$("[data-reveal]");
+
+      if ("IntersectionObserver" in window && !reduceMotion) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+        revealItems.forEach((item, index) => {
+          item.classList.add("reveal-pending");
+          item.style.setProperty("--reveal-delay", (index % 4) * 60 + "ms");
+          revealObserver.observe(item);
+        });
+      }
+
+      /* ---------- Ajustes finales ---------- */
+      if (!Number.isFinite(total) || total === 0) {
+        dom.membersEmpty.hidden = false;
+        dom.membersEmpty.textContent = "El roster se anunciará muy pronto. Vuelve a esta página para conocer a los 40 elegidos.";
+      }
+
+      dom.membersResult.setAttribute("aria-live", "polite");
+    })();
+  </script>
+</body>
+</html>

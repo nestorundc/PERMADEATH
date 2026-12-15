@@ -69,13 +69,15 @@
         }
       }
 
-      viewLinks.forEach((link) => {
-        const id = (link.getAttribute("href") || "").replace("#", "");
-        if (!VIEW_IDS.includes(id)) return;
-        link.addEventListener("click", (event) => {
-          event.preventDefault();
+      document.addEventListener("click", (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link) return;
+
+        const id = link.getAttribute("href").slice(1);
+        if (VIEW_IDS.includes(id)) {
+          e.preventDefault();
           showView(id);
-        });
+        }
       });
 
       const initialView = (window.location.hash || "").replace("#", "");

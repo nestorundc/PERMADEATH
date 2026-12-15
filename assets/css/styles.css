@@ -3618,27 +3618,34 @@
     .member-card--dead .member-quote { opacity: .62; }
     .modal-skin-side.is-dead img { filter: grayscale(.72) brightness(.78) contrast(1.05); }
 
-    .country-flag {
-      display: block;
-      object-fit: contain;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .4));
-      pointer-events: none;
-      user-select: none;
-    }
-    .country-flag--card {
-      position: absolute;
-      right: 7px;
-      bottom: 6px;
-      z-index: 4;
-      width: 20px;
-      height: 14px;
-      padding: 1px;
-      border: 1px solid rgba(212, 175, 55, .18);
-      border-radius: 2px;
-      background: rgba(8, 3, 2, .66);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
-      backdrop-filter: blur(3px);
-    }
+.country-flag--card {
+  position: absolute;
+  right: 7px;
+  bottom: 6px;
+  z-index: 4;
+  width: 40px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid rgba(212, 175, 55, .18);
+  border-radius: 3px;
+  background: rgba(8, 3, 2, .66);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
+  backdrop-filter: blur(3px);
+}
+
+.country-flag--modal {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  width: 60px;
+  height: 40px;
+  padding: 2px;
+  border: 1px solid rgba(212, 175, 55, .22);
+  border-radius: 4px;
+  background: rgba(8, 3, 2, .72);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .35);
+}
     .country-flag--modal {
       position: absolute;
       right: 12px;
@@ -3685,22 +3692,23 @@
 
 
     /* Estas reglas evitan que las reglas generales de im?genes de skin estiren la bandera */
-    .member-skin img.country-flag--card,
-    .modal-skin-side img.country-flag--modal {
-      position: absolute;
-      z-index: 4;
-      width: 20px;
-      height: 14px;
-      padding: 1px;
-      object-fit: contain;
-      transform: none;
-      opacity: 1;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .4));
-    }
-    .modal-skin-side img.country-flag--modal {
-      width: 30px;
-      height: 20px;
-    }
+.member-skin img.country-flag--card,
+.modal-skin-side img.country-flag--modal {
+  position: absolute;
+  z-index: 4;
+  width: 40px;
+  height: 28px;
+  padding: 2px;
+  object-fit: contain;
+  transform: none;
+  opacity: 1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .4));
+}
+
+.modal-skin-side img.country-flag--modal {
+  width: 60px;
+  height: 40px;
+}
     .member-card:hover .member-skin img.country-flag--card {
       transform: none;
     }

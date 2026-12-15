@@ -401,8 +401,8 @@ window.PM_VIEWS.apoyo = `<section class="section" id="apoyo" aria-labelledby="su
             <div class="yape-qr-frame">
               <img id="yapeQrImage" src="yape-qr.png" alt="Código QR de Yape para apoyar PERMADEATH" loading="lazy" onerror="this.style.display='none';document.getElementById('yapeQrFallback').style.display='flex';">
               <div class="yape-qr-placeholder" id="yapeQrFallback" style="display:none;">
-                <span>Coloca aquí tu QR de Yape</span>
-                <small>Guarda la imagen como <strong>yape-qr.png</strong> en la carpeta del proyecto.</small>
+                <span>...</span>
+                <small>...<strong>...</strong> ...</small>
               </div>
             </div>
             <p class="yape-name" id="yapeName">Apoya a PERMADEATH</p>

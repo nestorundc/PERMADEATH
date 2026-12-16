@@ -11,7 +11,7 @@
       unrevealedSkin: "lxcas1510",
       skinRenderer: "https://skinrender.dev/render/",
       nameMcProfile: "https://namemc.com/profile/",
-      yapeQR: "yape-qr.png",
+      yapeQR: "yape-qr.jpeg",
       yapeName: "Apoya a PERMADEATH",
       adminPassword: "permadeath2027",
       storageKey: "permadeath_roster_v2"

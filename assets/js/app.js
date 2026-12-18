@@ -25,33 +25,15 @@
       const pad = (value, length = 2) => String(value).padStart(length, "0");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      /* ---------- Vistas / pestañas ---------- */
-      if (window.PM_VIEWS) {
-        Object.keys(window.PM_VIEWS).forEach((id) => {
-          const mount = document.getElementById("view-" + id);
-          if (mount) mount.innerHTML = window.PM_VIEWS[id];
-        });
-      }
+            /* ---------- Navegaci?n: p?gina ?nica + Apoyo aparte ---------- */
+      const MAIN_SECTION_IDS = ["inicio", "lore", "reglas", "anuncios", "miembros", "sponsors"];
+      const ALL_NAV_IDS = [...MAIN_SECTION_IDS, "apoyo"];
+      const navLinks = $$(".site-nav a, .footer-nav a");
+      const mainPage = document.getElementById("mainPage");
+      const apoyoPage = document.getElementById("apoyoPage");
 
-      const VIEW_IDS = ["inicio", "lore", "reglas", "anuncios", "miembros", "apoyo", "sponsors"];
-      const viewLinks = $$(".site-nav a, .footer-nav a");
-
-      function showView(id, updateHash = true, scroll = true) {
-        if (!VIEW_IDS.includes(id)) return;
-
-        $$(".view").forEach((view) => {
-          view.classList.toggle("is-active", view.dataset.view === id);
-        });
-
-        if (updateHash) {
-          try {
-            history.replaceState(null, "", "#" + id);
-          } catch (error) {
-            /* Algunos navegadores bloquean replaceState con file:// */
-          }
-        }
-
-        viewLinks.forEach((link) => {
+      function setActiveNav(id) {
+        navLinks.forEach((link) => {
           const active = link.getAttribute("href") === "#" + id;
           if (active && link.closest(".site-nav")) {
             link.setAttribute("aria-current", "location");
@@ -59,29 +41,102 @@
             link.removeAttribute("aria-current");
           }
         });
+      }
 
-        $$(".view.is-active [data-reveal]").forEach((item) => {
-          item.classList.add("is-revealed");
-        });
+      function showApoyoPage(updateHash = true) {
+        if (mainPage) mainPage.hidden = true;
+        if (apoyoPage) apoyoPage.hidden = false;
+        setActiveNav("apoyo");
+        if (updateHash) {
+          try { history.replaceState(null, "", "#apoyo"); } catch (e) { /* noop */ }
+        }
+        // reveal items inside apoyo
+        $$("#apoyoPage [data-reveal]").forEach((item) => item.classList.add("is-revealed"));
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      }
 
-        if (scroll) {
-          window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      function showMainPage(targetId, updateHash = true, smooth = true) {
+        if (mainPage) mainPage.hidden = false;
+        if (apoyoPage) apoyoPage.hidden = true;
+
+        const sectionId = MAIN_SECTION_IDS.includes(targetId) ? targetId : "inicio";
+        setActiveNav(sectionId);
+
+        if (updateHash) {
+          try { history.replaceState(null, "", "#" + sectionId); } catch (e) { /* noop */ }
+        }
+
+        const target = document.getElementById(sectionId);
+        if (target) {
+          const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--header-h"), 10) || 74;
+          const top = target.getBoundingClientRect().top + window.scrollY - headerH - 12;
+          window.scrollTo({ top: Math.max(0, top), behavior: (smooth && !reduceMotion) ? "smooth" : "auto" });
+        } else {
+          window.scrollTo({ top: 0, behavior: (smooth && !reduceMotion) ? "smooth" : "auto" });
         }
       }
 
       document.addEventListener("click", (e) => {
         const link = e.target.closest('a[href^="#"]');
         if (!link) return;
-
         const id = link.getAttribute("href").slice(1);
-        if (VIEW_IDS.includes(id)) {
-          e.preventDefault();
-          showView(id);
+        if (!ALL_NAV_IDS.includes(id)) return;
+        e.preventDefault();
+        if (id === "apoyo") {
+          showApoyoPage(true);
+        } else {
+          showMainPage(id, true, true);
         }
       });
 
-      const initialView = (window.location.hash || "").replace("#", "");
-      showView(VIEW_IDS.includes(initialView) ? initialView : "inicio", false, false);
+      // Resaltar secci?n activa al hacer scroll en la p?gina principal
+      function setupScrollSpy() {
+        const sections = MAIN_SECTION_IDS
+          .map((id) => document.getElementById(id))
+          .filter(Boolean);
+        if (!sections.length || !("IntersectionObserver" in window)) return;
+
+        let current = "inicio";
+        const observer = new IntersectionObserver((entries) => {
+          if (apoyoPage && !apoyoPage.hidden) return;
+          // pick the most visible intersecting section
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible) {
+            current = visible.target.id;
+            setActiveNav(current);
+          }
+        }, {
+          root: null,
+          rootMargin: "-20% 0px -55% 0px",
+          threshold: [0, 0.25, 0.5]
+        });
+
+        sections.forEach((s) => observer.observe(s));
+      }
+      setupScrollSpy();
+
+      // Ruta inicial
+      (function handleInitialRoute() {
+        const hash = (window.location.hash || "").replace("#", "");
+        if (hash === "apoyo") {
+          showApoyoPage(false);
+          window.scrollTo({ top: 0, behavior: "auto" });
+          return;
+        }
+        // mostrar p?gina principal
+        if (mainPage) mainPage.hidden = false;
+        if (apoyoPage) apoyoPage.hidden = true;
+        if (MAIN_SECTION_IDS.includes(hash) && hash !== "inicio") {
+          // esperar layout para scroll preciso
+          setActiveNav(hash);
+          requestAnimationFrame(() => showMainPage(hash, false, false));
+        } else {
+          setActiveNav("inicio");
+          window.scrollTo({ top: 0, behavior: "auto" });
+        }
+      })();
 
       /* ---------- Fecha objetivo (hora exacta de Perú) ---------- */
       const targetDate = new Date(EVENT_CONFIG.targetDate);

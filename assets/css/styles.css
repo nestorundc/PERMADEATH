@@ -3754,20 +3754,21 @@
      PESTAÑAS / VISTAS
      Cada pestaña muestra una sola vista sin recargar la página.
      ============================================================ */
-  .view {
-    display: none;
+  /* P?gina ?nica + p?gina aparte de Apoyo */
+  .page-main[hidden],
+  .page-apoyo[hidden] {
+    display: none !important;
   }
 
-  .view.is-active {
-    display: block;
-    animation: viewEnter .34s cubic-bezier(.2, .7, .2, 1) both;
+  .page-apoyo {
+    animation: pageEnter .34s cubic-bezier(.2, .7, .2, 1) both;
   }
 
-  @keyframes viewEnter {
+  @keyframes pageEnter {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .view.is-active { animation: none; }
+    .page-apoyo { animation: none; }
   }
